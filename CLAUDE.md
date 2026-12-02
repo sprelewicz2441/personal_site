@@ -61,4 +61,4 @@ Custom domain: `https://scottprelewicz.com` (and `www.`), registered at GoDaddy,
 ### Content notes
 
 - `assets/scott-photo.jpg` and `assets/Scott-Prelewicz-Resume.pdf` are referenced directly by path from `index.html`/`resume.html`.
-- Structured data (`application/ld+json` for `Person` and `FAQPage`) in `index.html`'s `<helmet>` is duplicated content from the FAQ list in the `Component` class — keep both in sync if editing FAQ copy.
+- Structured data (`application/ld+json` for `Person` and `FAQPage`) in `index.html`'s real `<head>` is duplicated content from the FAQ list in the `Component` class — keep both in sync if editing FAQ copy.
