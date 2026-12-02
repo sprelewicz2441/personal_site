@@ -51,7 +51,12 @@ Both pages support light/dark mode via a `data-theme` attribute on the root wrap
 
 Chose Cloudflare Pages over Render (the pattern used for `kat_trap`/`kpground`) because this site has no backend planned, ever — Render was picked there specifically to keep future Rails/Django game backends on one consistent compute provider, which doesn't apply here. Cloudflare Pages custom domains are free (no per-domain billing like Render's Hobby-plan 2-domain cap), and DNS management would live in the same place as hosting if a custom domain is added later.
 
-No custom domain configured yet — still on the `*.pages.dev` subdomain. Domain registration and DNS not yet decided.
+Custom domain: `https://scottprelewicz.com` (and `www.`), registered at GoDaddy, set up 2026-12-02. GoDaddy nameservers point to Cloudflare (`cris`/`jean.ns.cloudflare.com`); DNS lives in the Cloudflare zone and the apex/`www` CNAMEs target `personal-site-999.pages.dev`. Contact email `hello@scottprelewicz.com` is a Cloudflare Email Routing forward to Scott's Gmail. The `*.pages.dev` URL still works.
+
+### Head/meta notes
+
+- Title, description, canonical, Open Graph/Twitter tags, favicons, and JSON-LD live in the **real `<head>`** of each page, not in `<helmet>`. The helmet is hoisted by JS, so link-preview scrapers (LinkedIn, Slack, iMessage) never see it. Keep SEO tags in the real head.
+- Share image: `assets/og-image.png` (1200x630). `_headers`, `robots.txt`, `sitemap.xml` are served from the repo root.
 
 ### Content notes
 
