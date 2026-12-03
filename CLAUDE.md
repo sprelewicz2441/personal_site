@@ -25,7 +25,7 @@ There is no linter or test command configured for this repo (the `oxlintrc.json`
 Both HTML pages follow the same pattern the runtime expects:
 
 - The whole page body is wrapped in `<x-dc>...</x-dc>`.
-- A `<helmet>` block inside it holds everything that belongs in `<head>` (title, meta tags, JSON-LD, the page's inline `<style>` token overrides) — the runtime hoists this into the real document head at boot.
+- A `<helmet>` block (optional; the redesigned pages no longer use one) holds things that belong in `<head>` — the runtime hoists this into the real document head at boot.
 - Template expressions use `{{ expr }}` interpolation against a `vals` object returned by the page's component.
 - Conditional rendering uses `<sc-if value="{{ cond }}" hint-placeholder-val="{{ staticFallback }}">...</sc-if>`. The `hint-placeholder-val` is the value shown while the page is streaming/hydrating, before real state is available — always keep it in sync with a sensible default.
 - List rendering uses `<sc-for list="{{ array }}" as="item" hint-placeholder-count="N">...</sc-for>`.
@@ -36,14 +36,14 @@ To change page content or behavior, edit the `class Component extends DCLogic` b
 
 ### Styling (`styles/`)
 
-- `styles/styles.css` is the only stylesheet, from a vendored design system called "Modernist" (flat, architectural, near-mono red-on-white, zero border-radius, Archivo type, strong 2px dividers — see `styles/readme.md` for the full design language and component class reference). Both pages link it and pull all color/spacing/type values from its CSS custom properties (`--color-*`, `--space-*`, etc.) plus a small set of page-local `:root` variables defined inline in each HTML file's `<style>` block (`--bg`, `--accent`, `--link`, etc., with `[data-theme="dark"]` overrides for dark mode).
-- `styles/_ds_bundle.js` and `styles/_ds_manifest.json` are tooling artifacts from the design-system generator (component registry/manifest), not code to edit by hand.
-- `styles/_adherence.oxlintrc.json` is a lint-rule spec (no raw hex colors, no raw `px` values, no non-Archivo fonts) belonging to that same external design-system tool — it isn't wired up to run in this repo.
-- `styles/readme.md` documents the full Modernist design system, including component pages (`components/*.html`), foundation pages (`foundations/*.html`), and `theme.json`/`templates/` — **none of those referenced files exist in this repo**; only `styles.css` and this readme were vendored in. Use the readme for the design vocabulary (tokens, component class names, "do/don't" rules) but don't expect the referenced example pages to be present.
+- `styles/site.css` is the active stylesheet for both pages (loaded from the real `<head>`, alongside Geist / Geist Mono from Google Fonts). It holds the design tokens (`:root` for light, `[data-theme="dark"]` for dark) and all component classes (`.hdr`, `.panel`, `.tl-*` career timeline, `.split`, `.ledger`, `.work-item`, `.job`, `.game`, `.svc`, `.faq`, `.contact-panel`, `.r-*` for the résumé page). Edit styles here, not inline.
+- Look and feel (redesigned 2026-12): cool paper background, ink-indigo text, cobalt accent used for links/markers; one dark "instrument" panel (the career timeline in the hero) and dark game/contact panels. Black pill buttons. No all-caps eyebrow labels, no numbered markers on non-sequences.
+- The hero career timeline is driven by the `timeline` array in `index.html`'s `Component` (decimal start/end years on a 1998-2026 axis, positions computed in `renderVals`). Bars animate once on load; disabled under `prefers-reduced-motion`. Axis tick positions are hard-coded percentages in the markup and must match `_axis` (start 1998, span 28).
+- Legacy, **no longer linked**: `styles/styles.css`, `styles/_ds_bundle.js`, `styles/_ds_manifest.json`, `styles/_adherence.oxlintrc.json`, `styles/readme.md` (the old vendored "Modernist" design system). Safe to delete; kept for reference.
 
 ### Theming
 
-Both pages support light/dark mode via a `data-theme` attribute on the root wrapper div, toggled at runtime (`toggleTheme` in the `Component` class) and initialized from the `defaultTheme` prop. Dark-mode values live in a `[data-theme="dark"]` CSS block alongside the light defaults in each page's inline `<style>`.
+Both pages support light/dark mode via a `data-theme` attribute on the root wrapper div, toggled at runtime (`toggleTheme` in the `Component` class) and initialized from the `defaultTheme` prop. Dark-mode values live in the `[data-theme="dark"]` block of `styles/site.css`. Initial theme: saved choice in `localStorage('theme')`, else the OS `prefers-color-scheme`, else the `defaultTheme` prop.
 
 ## Deployment & hosting
 

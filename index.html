@@ -31,50 +31,30 @@
 <meta name="twitter:title" content="Scott R. Prelewicz — Engineering Leader, Applied AI">
 <meta name="twitter:description" content="Hands-on engineering leader and startup builder. 25+ years shipping software, from Zynga's FrontierVille to production AI systems.">
 <meta name="twitter:image" content="https://scottprelewicz.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet>
-<link rel="stylesheet" href="styles/styles.css">
-<script src="styles/_ds_bundle.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&amp;display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f2f2;--surface:#eae9e9;--surface-2:#f8f4f4;--text:#201e1d;--divider:rgba(32,30,29,.4);--text-muted:rgba(32,30,29,.6);--accent:#ec3013;--accent-600:#dd2b0f;--on-accent:#f8f4f4;--link:#ae1800;--link-hover:#ec3013;--tag-accent-bg:#fff2ef;--tag-accent-fg:#7c1405;--tag-neutral-bg:#eae7e7;--tag-neutral-fg:#444141;--shadow-sm:0 1px 2px rgba(45,43,43,.14);--shadow-md:0 3px 10px rgba(45,43,43,.16)}
-[data-theme="dark"]{--bg:#211f1e;--surface:#2c2a29;--surface-2:#191818;--text:#f5f2f1;--divider:rgba(245,242,241,.3);--text-muted:rgba(245,242,241,.62);--link:#ff9783;--link-hover:#ffc4b8;--tag-accent-bg:#5c1608;--tag-accent-fg:#ffcfc4;--tag-neutral-bg:#3a3737;--tag-neutral-fg:#f0eded;--shadow-sm:0 1px 2px rgba(0,0,0,.5);--shadow-md:0 4px 14px rgba(0,0,0,.5)}
-*{box-sizing:border-box}
-@keyframes avail-pulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}100%{box-shadow:0 0 0 10px rgba(31,157,85,0)}}
-@media (prefers-reduced-motion:no-preference){.avail-dot{animation:avail-pulse 2s ease-out infinite}}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration:none;text-underline-offset:3px}
-a:hover{color:var(--link-hover);text-decoration:underline}
-::selection{background:color-mix(in srgb, var(--accent) 30%, transparent)}
-:focus{outline:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
-</helmet>
-<div data-theme="{{ theme }}" style="min-height:100vh;background:var(--bg);color:var(--text);transition:background .25s ease,color .25s ease;overflow-x:hidden">
+<div class="site" data-theme="{{ theme }}">
 
-<header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--bg);border-bottom:2px solid var(--divider)">
-<a href="#top" style="font-family:Archivo,sans-serif;font-weight:800;font-size:17px;letter-spacing:.03em;color:var(--text);margin-right:auto">PRELEWICZ</a>
-
+<header class="hdr" id="top">
+<div class="wrap hdr-in">
+<a href="#top" class="mark">Scott Prelewicz</a>
 <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-<nav style="display:flex;align-items:center;gap:22px">
-<a href="#about" style="font-size:14px;color:var(--text)">About</a>
-<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a href="#work" style="font-size:14px;color:var(--text)">Track Record</a></sc-if>
-<a href="#games" style="font-size:14px;color:var(--text)">Games</a>
-<a href="#services" style="font-size:14px;color:var(--on-accent);background:var(--accent);padding:8px 14px;font-weight:700">Work With Me</a>
-<a href="./resume.html" style="font-size:14px;color:var(--text)">The Long Version</a>
-<a href="#faq" style="font-size:14px;color:var(--text)">FAQ</a>
-<a href="#contact" style="font-size:14px;color:var(--text)">Contact</a>
+<nav class="nav" aria-label="Primary">
+<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a href="#work">Track record</a></sc-if>
+<a href="#career">Career</a>
+<a href="#games">Games</a>
+<a href="#faq">FAQ</a>
+<a href="./resume.html">Résumé</a>
+<a href="#services" class="nav-cta">Work With Me</a>
 </nav>
 </sc-if>
-
-<button aria-label="Toggle dark mode" onClick="{{ toggleTheme }}" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;background:transparent;border:1px solid var(--divider);color:var(--text);cursor:pointer;padding:0" style-hover="background:color-mix(in srgb, var(--text) 7%, transparent)">
+<button class="icon-btn" aria-label="Toggle dark mode" onClick="{{ toggleTheme }}">
 <sc-if value="{{ themeIsLight }}" hint-placeholder-val="{{ true }}">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"></path></svg>
 </sc-if>
@@ -82,280 +62,300 @@ a:hover{color:var(--link-hover);text-decoration:underline}
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"></line><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"></line><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"></line></svg>
 </sc-if>
 </button>
-
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Menu" onClick="{{ toggleMobileNav }}" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;background:transparent;border:1px solid var(--divider);color:var(--text);cursor:pointer;padding:0">
+<button class="icon-btn" aria-label="Menu" onClick="{{ toggleMobileNav }}">
 <sc-if value="{{ isMobileNavOpen }}" hint-placeholder-val="{{ false }}">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
 </sc-if>
 <sc-if value="{{ isMobileNavClosed }}" hint-placeholder-val="{{ true }}">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
 </sc-if>
 </button>
 </sc-if>
+</div>
 </header>
 
 <sc-if value="{{ isMobileNavOpen }}" hint-placeholder-val="{{ false }}">
-<nav style="display:flex;flex-direction:column;background:var(--bg);border-bottom:2px solid var(--divider)">
-<a onClick="{{ closeMobileNav }}" href="#about" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider)">About</a>
-<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a onClick="{{ closeMobileNav }}" href="#work" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider)">Track Record</a></sc-if>
-<a onClick="{{ closeMobileNav }}" href="#games" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider)">Games</a>
-<a onClick="{{ closeMobileNav }}" href="#services" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider);font-weight:700">Work With Me</a>
-<a onClick="{{ closeMobileNav }}" href="./resume.html" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider)">The Long Version</a>
-<a onClick="{{ closeMobileNav }}" href="#faq" style="padding:14px 24px;font-size:15px;color:var(--text);border-bottom:1px solid var(--divider)">FAQ</a>
-<a onClick="{{ closeMobileNav }}" href="#contact" style="padding:14px 24px;font-size:15px;color:var(--text)">Contact</a>
+<nav class="mnav" aria-label="Mobile">
+<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a onClick="{{ closeMobileNav }}" href="#work">Track record</a></sc-if>
+<a onClick="{{ closeMobileNav }}" href="#career">Career</a>
+<a onClick="{{ closeMobileNav }}" href="#games">Games</a>
+<a onClick="{{ closeMobileNav }}" href="#faq">FAQ</a>
+<a onClick="{{ closeMobileNav }}" href="./resume.html">Résumé</a>
+<a onClick="{{ closeMobileNav }}" href="#services" style="font-weight:600">Work With Me</a>
 </nav>
 </sc-if>
 
-<section id="top" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:clamp(48px,8vw,96px) 24px 64px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;background-image:repeating-linear-gradient(to right, transparent 0 119px, color-mix(in srgb, var(--text) 6%, transparent) 119px 120px)">
-<div style="flex:2 1 380px;min-width:280px">
-<div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--link);font-weight:700;margin-bottom:18px">
-<span style="width:8px;height:8px;background:var(--accent);display:inline-block;flex:none"></span>
-Engineering Leader — Applied AI
-</div>
-<h1 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,7vw,80px);line-height:.98;letter-spacing:-.02em;margin:0 0 20px">Scott R.<br/>Prelewicz</h1>
-<p style="font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:560px;color:var(--text-muted);margin:0">Twenty-five years of shipping software — from games, web and mobile, that earned up to $160M a year and reached up to 6 million daily players, to AI systems running in production today</p>
-<a href="#services" style="display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px;border:1px solid var(--divider);font-size:13px;font-weight:700;color:var(--text)" style-hover="background:color-mix(in srgb, var(--text) 7%, transparent)"><span class="avail-dot" style="width:9px;height:9px;border-radius:50%;background:#1f9d55;display:inline-block;flex:none"></span>Open to new roles and projects</a>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" style="display:inline-flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:var(--on-accent);background:var(--accent);padding:13px 22px" style-hover="background:var(--accent-600)">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-Download Résumé
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<h1 class="h1">Engineering leader who still ships.</h1>
+<p class="lede">Twenty-five years building software: games earning up to $160M a year for millions of daily players, and AI systems running in production today.</p>
+<div class="hero-actions">
+<a href="#contact" class="btn btn-primary">Start a conversation</a>
+<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+Download résumé
 </a>
-<a href="#contact" style="display:inline-flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--divider);padding:13px 22px" style-hover="background:color-mix(in srgb, var(--text) 7%, transparent)">Work With Me</a>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:13px;color:var(--text-muted)">
-<span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Cape May, NJ</span>
+<div class="hero-meta">
+<span class="status"><span class="dot"></span>Open to new roles and projects</span>
+<span>Scott R. Prelewicz, Cape May, NJ</span>
 </div>
 </div>
-<div style="flex:1 1 240px;max-width:300px;min-width:200px">
-<div style="border:2px solid var(--text);padding:8px;background:var(--surface)">
+<figure class="portrait">
+<div class="portrait-frame">
 <sc-if value="{{ heroGrayscale }}" hint-placeholder-val="{{ true }}">
-<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" style="width:100%;display:block;aspect-ratio:340/670;object-fit:cover;filter:grayscale(1) contrast(1.08)"/>
+<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" width="979" height="1607" style="filter:grayscale(1) contrast(1.06)"/>
 </sc-if>
 <sc-if value="{{ heroGrayscaleOff }}" hint-placeholder-val="{{ false }}">
-<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" style="width:100%;display:block;aspect-ratio:340/670;object-fit:cover"/>
+<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" width="979" height="1607"/>
 </sc-if>
 </div>
-<div style="margin-top:10px;font-size:11px;color:var(--text-muted);text-align:right">Cape May, NJ — probably mid-sentence</div>
+<figcaption>Probably mid-sentence</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
-<section id="about" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:64px 24px 72px;border-top:2px solid var(--divider);display:flex;flex-wrap:wrap;gap:40px">
-<div style="flex:0 0 180px">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Profile</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em;margin:14px 0 0">The short version.</h2>
+<section aria-labelledby="tl-title" style="padding-bottom:clamp(56px,8vw,104px)">
+<div class="wrap">
+<div class="panel">
+<div class="panel-head">
+<h2 class="panel-title" id="tl-title">Twenty-five years, in one view</h2>
+<span class="panel-sub">1998 to now</span>
 </div>
-<div style="flex:1 1 480px;min-width:0;max-width:720px">
-<p style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.3;letter-spacing:-.01em;margin:0 0 28px">"My career moved from building products at massive scale to building the foundations that let small teams grow."</p>
-<p style="font-size:15.5px;line-height:1.65;color:var(--text-muted);margin:0 0 18px">I started at Zynga on FishVille, my first game, then went on to lead engineering on FrontierVille as it scaled to millions of daily players — including a year the game generated roughly $160 million in revenue, about 15% of Zynga's online-game business at the time. From there I ran a 40-person engineering org at GREE across a portfolio of top-50-grossing mobile games.</p>
-<p style="font-size:15.5px;line-height:1.65;color:var(--text-muted);margin:0 0 18px">The back half of my career has been the opposite problem: taking that scale experience and applying it to teams that don't have it yet. At Healthie I helped grow engineering from 4 to 12 people on the way to profitability. Most recently, at Impacked Packaging, I built production AI systems — semantic search, automated content generation — with lean teams and short paths from idea to production.</p>
-<p style="font-size:15.5px;line-height:1.65;color:var(--text-muted);margin:0;padding-top:14px;border-top:1px solid var(--divider)">Beyond the résumé: home is Cape May, NJ. These days, I make games with my daughter.</p>
-<div style="margin-top:24px">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link);margin-bottom:10px">The route so far</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">Buffalo</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">Cleveland</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">Buffalo</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">San Francisco</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">New York</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">Philadelphia</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">New York</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">Baltimore</span>
-<span style="color:var(--text-muted)">→</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.02em;padding:5px 10px;background:var(--tag-accent-bg);color:var(--tag-accent-fg)">Cape May</span>
+<div class="tl">
+<div class="tl-axis" aria-hidden="true">
+<div></div>
+<div class="tl-ticks">
+<span style="left:7.143%">2000</span><span style="left:25%">2005</span><span style="left:42.857%">2010</span><span style="left:60.714%">2015</span><span style="left:78.571%">2020</span><span style="left:96.429%">2025</span>
 </div>
 </div>
-<a href="./resume.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:var(--link)">Want the long version?<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a>
+<sc-for list="{{ timeline }}" as="t" hint-placeholder-count="7">
+<div class="tl-row">
+<div class="tl-name">{{ t.name }}<span class="tl-role">{{ t.role }}</span></div>
+<div class="tl-track" role="img" aria-label="{{ t.years }}"><div class="tl-bar {{ t.cls }}" style="--l:{{ t.left }}%;--w:{{ t.width }}%;--i:{{ t.i }}"></div></div>
+<div class="tl-note">{{ t.note }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="sec">
+<div class="wrap split">
+<div class="split-head"><h2 class="h2">The short version.</h2></div>
+<div>
+<p style="font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.03em;font-weight:600;margin:0 0 32px;max-width:28em">My career moved from building products at massive scale to building the foundations that let small teams grow.</p>
+<p class="body">I started at Zynga on FishVille, my first game, then went on to lead engineering on FrontierVille as it scaled to millions of daily players, including a year the game generated roughly $160 million in revenue, about 15% of Zynga's online-game business at the time. From there I ran a 40-person engineering org at GREE across a portfolio of top-50-grossing mobile games.</p>
+<p class="body">The back half of my career has been the opposite problem: taking that scale experience and applying it to teams that don't have it yet. At Healthie I helped grow engineering from 4 to 12 people on the way to profitability. Most recently, at Impacked Packaging, I built production AI systems, semantic search and automated content generation, with lean teams and short paths from idea to production.</p>
+<p class="body" style="padding-top:18px;border-top:1px solid var(--line)">Beyond the résumé: home is Cape May, NJ. These days, I make games with my daughter. The route so far: Buffalo, Cleveland, Buffalo, San Francisco, New York, Philadelphia, New York, Baltimore, and now Cape May.</p>
+<a href="./resume.html" class="link" style="font-weight:550;font-size:16px">Want the long version?</a>
+</div>
 </div>
 </section>
 
 <sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}">
-<section id="work" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:72px 24px 80px;border-top:2px solid var(--divider)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Track Record</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 18px;max-width:880px">Millions of players. Teams that stayed. Products that shipped.</h2>
-<p style="font-size:clamp(16px,1.8vw,19px);line-height:1.55;color:var(--text-muted);max-width:640px;margin:0 0 44px">I started on FishVille and ended up running engineering for some of the biggest games on the internet. Then I went to smaller companies and did the harder part: building teams that ship, and stay.</p>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--text);border-bottom:1px solid var(--divider);margin-bottom:48px">
+<section id="work" class="sec">
+<div class="wrap">
+<div class="split">
+<div class="split-head">
+<h2 class="h2">Millions of players. Teams that stayed. Products that shipped.</h2>
+<p class="lede">I started on FishVille and ended up running engineering for some of the biggest games on the internet. Then I went to smaller companies and did the harder part: building teams that ship, and stay.</p>
+</div>
+<div class="ledger">
 <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="6">
-<div style="padding:26px 20px 26px 0">
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.02em;color:var(--link)">{{ stat.value }}</div>
-<div style="font-size:13px;line-height:1.4;color:var(--text-muted);margin-top:10px;max-width:200px">{{ stat.label }}</div>
+<div class="ledger-item">
+<div class="ledger-value">{{ stat.value }}</div>
+<div class="ledger-label">{{ stat.label }}</div>
 </div>
 </sc-for>
 </div>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px">
+</div>
+<div class="work">
 <sc-for list="{{ workCards }}" as="card" hint-placeholder-count="6">
-<div style="background:var(--surface);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-sm);border-top:4px solid var(--accent)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--link);font-weight:800">{{ card.kicker }}</div>
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em">{{ card.title }}</div>
-<p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-muted)">{{ card.body }}</p>
-<ul style="margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;flex:1">
-<sc-for list="{{ card.points }}" as="pt" hint-placeholder-count="3">
-<li style="font-size:14.5px;line-height:1.5;padding-left:18px;position:relative"><span style="position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent)"></span>{{ pt }}</li>
-</sc-for>
-</ul>
-<div style="font-size:12px;color:var(--text-muted);padding-top:14px;border-top:1px solid var(--divider)">{{ card.meta }}</div>
+<article class="work-item">
+<div>
+<div class="work-kick">{{ card.kicker }}</div>
+<h3 class="h3">{{ card.title }}</h3>
 </div>
+<div>
+<p class="work-body">{{ card.body }}</p>
+<ul class="points">
+<sc-for list="{{ card.points }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for>
+</ul>
+<div class="tags">
+<sc-for list="{{ card.metaTags }}" as="mt" hint-placeholder-count="3"><span class="tag">{{ mt }}</span></sc-for>
+</div>
+</div>
+</article>
 </sc-for>
+</div>
 </div>
 </section>
 </sc-if>
 
-<section id="career" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:72px 24px 80px;border-top:2px solid var(--divider)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Career</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 40px;max-width:880px">From FishVille to production AI.</h2>
-<div style="border-top:2px solid var(--text)">
-<sc-for list="{{ career }}" as="job" hint-placeholder-count="6">
-<div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:26px 0;border-bottom:1px solid var(--divider)">
-<div style="flex:0 0 200px">
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:var(--link)">{{ job.dates }}</div>
-<div style="font-size:13px;color:var(--text-muted);margin-top:4px">{{ job.where }}</div>
+<section id="career" class="sec sec-tint">
+<div class="wrap">
+<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
+<div class="split-head" style="position:static"><h2 class="h2">From FishVille to production AI.</h2></div>
 </div>
-<div style="flex:1 1 420px;min-width:0">
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.15">{{ job.company }}</div>
-<div style="font-size:14px;color:var(--text-muted);margin:4px 0 12px">{{ job.role }}</div>
-<p style="margin:0;font-size:16px;line-height:1.6;color:var(--text)">{{ job.summary }}</p>
+<div>
+<sc-for list="{{ career }}" as="job" hint-placeholder-count="6">
+<div class="job">
+<div>
+<div class="job-dates">{{ job.dates }}</div>
+<div class="job-where">{{ job.where }}</div>
+</div>
+<div>
+<h3 class="h3">{{ job.company }}</h3>
+<div class="job-role">{{ job.role }}</div>
+<p class="job-sum">{{ job.summary }}</p>
 </div>
 </div>
 </sc-for>
+<div class="job" style="padding-bottom:0">
+<div class="job-dates">1998 to 2009</div>
+<p class="job-sum muted" style="font-size:15px">Earlier: Principal Software Engineer at COMAND Solutions, Senior Software Engineer at HUBNET and Noein Incorporated, and independent development. <a class="link" href="./resume.html">The full résumé</a></p>
 </div>
-<p style="margin:22px 0 0;font-size:13.5px;line-height:1.6;color:var(--text-muted)"><strong style="color:var(--text)">Earlier: </strong>Principal Software Engineer at COMAND Solutions, Senior Software Engineer at HUBNET and Noein Incorporated, and independent development, 1998–2009. <a href="./resume.html">The full résumé</a></p>
+</div>
+</div>
 </section>
 
-<section id="capabilities" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:72px 24px 80px;border-top:2px solid var(--divider)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Capabilities</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 40px;max-width:880px">Leader and builder.</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 32px">
+<section id="capabilities" class="sec">
+<div class="wrap">
+<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
+<div class="split-head" style="position:static"><h2 class="h2">Leader and builder.</h2></div>
+</div>
+<div class="caps">
 <sc-for list="{{ skillGroups }}" as="grp" hint-placeholder-count="5">
 <div>
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:18px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--text)">{{ grp.name }}</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ grp.tags }}" as="tag" hint-placeholder-count="6">
-<span style="font-size:13px;padding:6px 12px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">{{ tag }}</span>
-</sc-for>
+<div class="cap-name">{{ grp.name }}</div>
+<div class="tags">
+<sc-for list="{{ grp.tags }}" as="tag" hint-placeholder-count="6"><span class="tag">{{ tag }}</span></sc-for>
 </div>
 </div>
 </sc-for>
+</div>
 </div>
 </section>
 
-<section id="games" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:72px 24px 80px;border-top:2px solid var(--divider)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Games</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 18px;max-width:880px">Still making games. Go play two.</h2>
-<p style="font-size:clamp(16px,1.8vw,19px);line-height:1.55;color:var(--text-muted);max-width:640px;margin:0 0 44px">After years on games with millions of players, I build my own now: small, warm, and live on the web.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px">
+<section id="games" class="sec">
+<div class="wrap">
+<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
+<div class="split-head" style="position:static">
+<h2 class="h2">Still making games. Go play two.</h2>
+<p class="lede">After years on games with millions of players, I build my own now: small, warm, and live on the web.</p>
+</div>
+</div>
+<div class="games">
 <sc-for list="{{ games }}" as="game" hint-placeholder-count="2">
-<a href="{{ game.url }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:14px;background:var(--surface);padding:clamp(24px,3vw,36px);border-top:4px solid var(--accent);color:var(--text);text-decoration:none;box-shadow:var(--shadow-sm)" style-hover="background:var(--surface-2)">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--link);font-weight:800">{{ game.kicker }}</div>
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.02em">{{ game.name }}</div>
-<p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-muted);flex:1">{{ game.body }}</p>
-<div style="display:inline-flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:var(--link)">{{ game.host }}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></div>
+<a class="game" href="{{ game.url }}" target="_blank" rel="noopener">
+<div class="game-kick">{{ game.kicker }}</div>
+<h3 class="game-name">{{ game.name }}</h3>
+<p class="game-body">{{ game.body }}</p>
+<span class="game-host">{{ game.host }}
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+</span>
 </a>
 </sc-for>
 </div>
+</div>
 </section>
 
-<div style="background:var(--surface-2);border-top:2px solid var(--divider)">
-<section id="recommendations" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:72px 24px 80px">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">Recommendations</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 40px;max-width:880px">Don't take my word for it.</h2>
-<figure style="margin:0 0 40px;padding:clamp(24px,4vw,48px);background:var(--bg);border-left:6px solid var(--accent)">
-<blockquote style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2.8vw,34px);line-height:1.25;letter-spacing:-.01em">"{{ featured.quote }}"</blockquote>
-<figcaption style="margin-top:20px;font-size:14px;color:var(--text-muted)"><strong style="color:var(--text)">{{ featured.name }}</strong> · {{ featured.title }}</figcaption>
+<section id="recommendations" class="sec sec-tint">
+<div class="wrap">
+<h2 class="h2" style="margin-bottom:clamp(36px,5vw,64px)">Don't take my word for it.</h2>
+<figure class="feature">
+<blockquote>"{{ featured.quote }}"</blockquote>
+<figcaption class="cite"><strong>{{ featured.name }}</strong>, {{ featured.title }}</figcaption>
 </figure>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+<div class="quotes">
 <sc-for list="{{ recommendations }}" as="rec" hint-placeholder-count="6">
-<figure style="margin:0;padding:26px;background:var(--bg);border:1px solid var(--divider);display:flex;flex-direction:column;gap:16px">
-<blockquote style="margin:0;font-size:16px;line-height:1.6;flex:1">"{{ rec.quote }}"</blockquote>
-<figcaption style="font-size:13px;color:var(--text-muted);padding-top:14px;border-top:1px solid var(--divider)"><strong style="color:var(--text)">{{ rec.name }}</strong><br/>{{ rec.title }}</figcaption>
+<figure class="quote">
+<blockquote>"{{ rec.quote }}"</blockquote>
+<figcaption class="cite" style="margin-top:0"><strong>{{ rec.name }}</strong><br/>{{ rec.title }}</figcaption>
 </figure>
 </sc-for>
 </div>
-<p style="margin:26px 0 0;font-size:13px;color:var(--text-muted)">Recommendations from former colleagues, written on LinkedIn.</p>
+<p class="muted" style="font-size:14px;margin:26px 0 0">Recommendations from former colleagues, written on LinkedIn.</p>
+</div>
 </section>
-</div>
 
-<section id="services" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:80px 24px 88px;border-top:2px solid var(--divider)">
-<div style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--divider);font-size:13px;font-weight:700"><span class="avail-dot" style="width:9px;height:9px;border-radius:50%;background:#1f9d55;display:inline-block;flex:none"></span>Available now</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,7.5vw,92px);line-height:.96;letter-spacing:-.025em;margin:22px 0 22px;max-width:1000px">Looking for the next thing worth building.</h2>
-<p style="font-size:clamp(17px,2vw,21px);line-height:1.55;color:var(--text-muted);max-width:680px;margin:0 0 20px">Engineering leadership, full-stack product work, or games. Full-time, contract, or part-time, whichever fits the problem.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 48px">
-<span style="font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;background:var(--tag-accent-bg);color:var(--tag-accent-fg)">FULL-TIME</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;background:var(--tag-accent-bg);color:var(--tag-accent-fg)">CONTRACT</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;background:var(--tag-accent-bg);color:var(--tag-accent-fg)">PART-TIME</span>
-<span style="font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;background:var(--tag-neutral-bg);color:var(--tag-neutral-fg)">REMOTE</span>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+<section id="services" class="sec">
+<div class="wrap">
+<span class="status"><span class="dot"></span>Available now</span>
+<h2 class="h1" style="font-size:clamp(40px,7vw,96px);margin:26px 0 24px;max-width:14em">Looking for the next thing worth building.</h2>
+<p class="lede">Engineering leadership, full-stack product work, or games. Full-time, contract, or part-time, remote, whichever fits the problem.</p>
+<div class="svc-grid">
 <sc-for list="{{ services }}" as="svc" hint-placeholder-count="4">
-<div style="background:var(--surface);padding:30px;display:flex;flex-direction:column;gap:14px;border-top:4px solid var(--accent);box-shadow:var(--shadow-sm)">
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.1em;color:var(--link)">{{ svc.num }}</div>
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,26px);line-height:1.1">{{ svc.title }}</div>
-<p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--text-muted);flex:1">{{ svc.body }}</p>
-<div style="font-size:12px;color:var(--text-muted);padding-top:12px;border-top:1px solid var(--divider)">{{ svc.proof }}</div>
+<div class="svc">
+<div class="svc-title">{{ svc.title }}</div>
+<p class="svc-body">{{ svc.body }}</p>
+<div class="svc-proof">{{ svc.proof }}</div>
 </div>
 </sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:44px">
-<a href="mailto:hello@scottprelewicz.com?subject=Working%20together" style="display:inline-flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-weight:800;font-size:17px;color:var(--on-accent);background:var(--accent);padding:18px 32px" style-hover="background:var(--accent-600)">Let's talk about your project</a>
-<span style="font-size:14px;color:var(--text-muted)">or write to hello@scottprelewicz.com. I reply fast.</span>
+<div class="cta-row">
+<a href="mailto:hello@scottprelewicz.com?subject=Working%20together" class="btn btn-primary" style="padding:18px 32px;font-size:16px">Let's talk about your project</a>
+<span class="muted" style="font-size:15px">or write to hello@scottprelewicz.com. I reply fast.</span>
+</div>
 </div>
 </section>
 
-<div style="background:var(--surface-2);border-top:2px solid var(--divider)">
-<section id="faq" style="scroll-margin-top:66px;max-width:1200px;margin:0 auto;padding:64px 24px 80px;display:flex;flex-wrap:wrap;gap:40px">
-<div style="flex:0 0 180px">
-<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--link)">FAQ</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em;margin:14px 0 0">Questions worth answering once.</h2>
-</div>
-<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column">
+<section id="faq" class="sec sec-tint">
+<div class="wrap split">
+<div class="split-head"><h2 class="h2">Questions worth answering once.</h2></div>
+<div>
 <sc-for list="{{ faqs }}" as="item" hint-placeholder-count="6">
-<div style="padding:20px 0;border-bottom:1px solid var(--divider)">
-<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:16px;margin-bottom:8px">{{ item.q }}</div>
-<p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--text-muted)">{{ item.a }}</p>
-</div>
+<details class="faq">
+<summary>{{ item.q }}</summary>
+<p>{{ item.a }}</p>
+</details>
 </sc-for>
 </div>
-</section>
-</div>
-
-<section id="contact" style="scroll-margin-top:40px;background:var(--accent);color:var(--on-accent);padding:clamp(64px,10vw,120px) 24px">
-<div style="max-width:1200px;margin:0 auto">
-<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.85;margin-bottom:18px">Contact</div>
-<h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(44px,9vw,104px);line-height:.95;letter-spacing:-.02em;margin:0 0 20px;color:var(--on-accent)">Let's talk.</h2>
-<p style="font-size:clamp(16px,2vw,20px);max-width:560px;line-height:1.5;opacity:.92;margin:0 0 36px">Hiring for engineering leadership, full-stack work, or games? Tell me what you're building.</p>
-<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
-<a href="mailto:hello@scottprelewicz.com" style="display:inline-flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--on-accent);border-bottom:2px solid var(--on-accent);padding-bottom:4px">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16"></rect><path d="m2 6 10 7L22 6"></path></svg>
-hello@scottprelewicz.com
-</a>
-<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--on-accent);background:color-mix(in srgb, var(--on-accent) 16%, transparent);padding:12px 18px" style-hover="background:color-mix(in srgb, var(--on-accent) 26%, transparent)">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-Résumé (PDF)
-</a>
-</div>
-<div style="margin-top:40px;display:flex;align-items:center;gap:8px;font-size:13px;opacity:.8">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-Cape May, NJ
-</div>
 </div>
 </section>
 
-<footer style="padding:22px 24px;text-align:center;font-size:12px;color:var(--text-muted);background:var(--bg)">© {{ year }} Scott R. Prelewicz · Kept accurate on purpose · Last updated August 2026</footer>
+<section id="contact" class="contact" style="scroll-margin-top:40px">
+<div class="wrap">
+<div class="contact-panel">
+<h2 class="h2">Let's talk.</h2>
+<a class="contact-mail" href="mailto:hello@scottprelewicz.com">hello@scottprelewicz.com</a>
+<p class="lede" style="margin-bottom:34px">Hiring for engineering leadership, full-stack work, or games? Tell me what you're building.</p>
+<div class="contact-actions">
+<a href="mailto:hello@scottprelewicz.com" class="btn btn-inverse">Send an email</a>
+<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn btn-ghost-inverse">Résumé (PDF)</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">© {{ year }} Scott R. Prelewicz. Kept accurate on purpose. Last updated December 2026.</div>
+</footer>
 
 </div>
-</helmet>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;section&quot;:&quot;Theme&quot;},&quot;showSelectedWork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;heroPhotoGrayscale&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;resumeUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;./assets/Scott-Prelewicz-Resume.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
 class Component extends DCLogic {
   state = { theme: 'light', isMobile: false, isMobileNavOpen: false };
+  _axis = { start: 1998, span: 28 };
+
+  timeline = [
+    { name: "Early career", role: "COMAND, HUBNET, Noein, freelance", start: 1998.0, end: 2010.0, years: "1998 to 2009", note: "Principal and senior engineering roles across four companies" },
+    { name: "Zynga", role: "Senior Manager / Director", start: 2010.0, end: 2013.55, years: "2010 to 2013", note: "FrontierVille at its peak: $160M year, 36M monthly players", peak: true },
+    { name: "GREE", role: "Director of Engineering", start: 2013.95, end: 2015.3, years: "2013 to 2015", note: "40 engineers across four top-50-grossing games" },
+    { name: "Healthie", role: "Director of Engineering", start: 2016.35, end: 2018.65, years: "2016 to 2018", note: "Team of 4 to 12, profitable in 2018" },
+    { name: "Acuity / Squarespace", role: "Software Engineer", start: 2018.7, end: 2019.8, years: "2018 to 2019", note: "Product features through the Squarespace acquisition" },
+    { name: "Independent", role: "Software Developer", start: 2019.85, end: 2022.65, years: "2019 to 2022", note: "Rails, PHP, and React projects" },
+    { name: "Impacked Packaging", role: "Tech Lead", start: 2022.7, end: 2025.95, years: "2022 to 2025", note: "Production AI: semantic search and content generation", peak: true }
+  ];
 
   stats = [
     { value: "$160M", label: "Revenue in one year from FrontierVille, about 15% of Zynga's 2011 online-game business" },
@@ -427,7 +427,12 @@ class Component extends DCLogic {
   ];
 
   componentDidMount() {
-    const theme = this.props.defaultTheme === 'dark' ? 'dark' : 'light';
+    let theme = this.props.defaultTheme === 'dark' ? 'dark' : 'light';
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') theme = saved;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+    } catch (e) {}
     this.setState({ theme, isMobile: window.innerWidth < 860 });
     this._onResize = () => this.setState({ isMobile: window.innerWidth < 860 });
     window.addEventListener('resize', this._onResize);
@@ -435,7 +440,11 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('resize', this._onResize);
   }
-  toggleTheme = () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' }));
+  toggleTheme = () => this.setState(s => {
+    const theme = s.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    return { theme };
+  });
   toggleMobileNav = () => this.setState(s => ({ isMobileNavOpen: !s.isMobileNavOpen }));
   closeMobileNav = () => this.setState({ isMobileNavOpen: false });
 
@@ -459,7 +468,13 @@ class Component extends DCLogic {
       resumeUrl: this.props.resumeUrl || './assets/Scott-Prelewicz-Resume.pdf',
       year: new Date().getFullYear(),
       stats: this.stats,
-      workCards: this.workCards,
+      workCards: this.workCards.map(c => ({ ...c, metaTags: c.meta.split(' · ') })),
+      timeline: this.timeline.map((t, i) => ({
+        ...t, i,
+        cls: t.peak ? 'peak' : '',
+        left: (((t.start - this._axis.start) / this._axis.span) * 100).toFixed(3),
+        width: (((t.end - t.start) / this._axis.span) * 100).toFixed(3)
+      })),
       services: this.services,
       games: this.games,
       featured: this.featured,
