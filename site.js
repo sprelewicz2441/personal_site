@@ -188,6 +188,8 @@
     { t: 'Download résumé (PDF)', h: 'file', f: function () { var a = d.createElement('a'); a.href = '/assets/Scott-Prelewicz-Resume.pdf'; a.download = 'Scott-Prelewicz-Resume.pdf'; a.click(); } },
     { t: 'Play Friendscene', h: 'link', f: function () { open('https://playfriendscene.com', '_blank', 'noopener'); } },
     { t: 'Play Buffale', h: 'link', f: function () { open('https://buffale.com', '_blank', 'noopener'); } },
+    { t: 'Play Kat Math', h: 'link', f: function () { open('https://katmath.kpground.com', '_blank', 'noopener'); } },
+    { t: 'Play Kat Trap 3D', h: 'link', f: function () { open('https://kattrap-3d.onrender.com', '_blank', 'noopener'); } },
     { t: 'Listen: my playlist on Amazon Music', h: 'link', f: function () { open('https://music.amazon.com/user-playlists/fa0627f6-6d2d-432b-8116-891313f16c9c', '_blank', 'noopener'); } },
     { t: 'Toggle light / dark', h: 'theme', f: toggleTheme }
   ];
