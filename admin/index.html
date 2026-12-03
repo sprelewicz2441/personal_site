@@ -13,8 +13,9 @@
 </head>
 <body>
 <div class="site" id="app">
-<header class="hdr"><div class="wrap hdr-in"><span class="mark">Inbox</span><a class="nav" href="/" style="font-size:14.5px;color:var(--muted)">View site</a></div></header>
-<div class="adm">
+<header class="hdr"><div class="wrap hdr-in"><span class="mark">Inbox</span><span><button class="link" id="tabVisits" type="button" style="background:none;border:0;cursor:pointer;font:inherit;font-size:14.5px;margin-right:16px">Visits</button><a class="nav" href="/" style="font-size:14.5px;color:var(--muted)">View site</a></span></div></header>
+<div class="wrap" id="visits" hidden style="padding:24px 0"></div>
+<div class="adm" id="inbox">
   <div class="adm-list" id="list"></div>
   <div class="adm-main">
     <div class="adm-bar" id="bar" hidden></div>
@@ -42,7 +43,7 @@
     });
   }
   function loadList(){return api('GET','/api/admin/threads').then(function(j){renderList(j.threads)}).catch(fail)}
-  function fail(e){if(e.message==='401'){$('log').textContent='';$('log').appendChild(el('p','adm-empty','Not signed in. Reload the page to sign in with Cloudflare Access.'))}}
+  function fail(e){if(e.message==='401'){$('log').textContent='';$('log').appendChild(el('p','adm-empty','Not signed in. Reload the page to sign in with Cloudflare Access.'))}else{console.error(e)}}
   function openT(id){cur=id;return api('GET','/api/admin/thread?id='+id).then(function(t){
     var bar=$('bar');bar.hidden=false;bar.textContent='';
     var who=el('div');who.appendChild(el('strong',null,t.name));who.appendChild(el('span','muted',' '+t.email));bar.appendChild(who);
@@ -54,6 +55,21 @@
   }).catch(fail)}
   $('reply').onsubmit=function(e){e.preventDefault();var v=$('txt').value.trim();if(!v||!cur)return;api('POST','/api/admin/reply',{id:cur,text:v}).then(function(){$('txt').value='';openT(cur)}).catch(fail)};
   $('txt').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('reply').requestSubmit()});
+
+  var showV=false;
+  function table(rows,heads){var t=el('table');t.style.cssText='border-collapse:collapse;margin:8px 0 28px;font-size:14.5px';var h=el('tr');heads.forEach(function(x){var c=el('th',null,x);c.style.cssText='text-align:left;padding:4px 24px 4px 0;color:var(--muted);font-weight:500';h.appendChild(c)});t.appendChild(h);rows.forEach(function(r){var tr=el('tr');r.forEach(function(x){var c=el('td',null,x);c.style.padding='4px 24px 4px 0';tr.appendChild(c)});t.appendChild(tr)});return t}
+  function loadVisits(){return api('GET','/api/admin/visits?days=30').then(function(j){
+    var v=$('visits');v.textContent='';
+    var h=el('h2',null,j.total+' visits, last '+j.days+' days');h.style.margin='0 0 4px';v.appendChild(h);
+    v.appendChild(el('p','muted','Approximate location from IP, counted once per page per browser session. No cookies or IPs stored.'));
+    v.appendChild(el('h3',null,'Where'));
+    v.appendChild(table(j.locations.map(function(l){return [[l.city,l.region,l.country].filter(Boolean).join(', '),String(l.count)]}),['Location','Visits']));
+    v.appendChild(el('h3',null,'Pages'));
+    v.appendChild(table(j.paths.map(function(p){return [p.path,String(p.count)]}),['Page','Visits']));
+    v.appendChild(el('h3',null,'By day'));
+    v.appendChild(table(j.daily.slice().reverse().map(function(d){return [d.day,String(d.total)]}),['Day','Visits']));
+  }).catch(fail)}
+  $('tabVisits').onclick=function(){showV=!showV;$('visits').hidden=!showV;$('inbox').hidden=showV;$('tabVisits').textContent=showV?'Inbox':'Visits';if(showV)loadVisits()};
   loadList();setInterval(function(){loadList();if(cur&&document.activeElement!==$('txt'))openT(cur)},15000);
 })();
 </script>
