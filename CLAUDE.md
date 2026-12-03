@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Scott R. Prelewicz's personal site: a static two-page site (`index.html` landing page, `resume.html` full résumé) with no build step, no package manager, and no test suite. There is no server-side code — everything renders client-side in the browser.
+Scott R. Prelewicz's personal site: a static two-page site (`index.html` landing page, `resume.html` full résumé) with no build step, no package manager, and no test suite. Pages render client-side; the only server code is the small Cloudflare Pages Functions backend for the DM widget (see "Chat / inbox backend").
 
 ## Running it
 
@@ -57,6 +57,14 @@ Custom domain: `https://scottprelewicz.com` (and `www.`), registered at GoDaddy,
 
 - Title, description, canonical, Open Graph/Twitter tags, favicons, and JSON-LD live in the **real `<head>`** of each page, not in `<helmet>`. The helmet is hoisted by JS, so link-preview scrapers (LinkedIn, Slack, iMessage) never see it. Keep SEO tags in the real head.
 - Share image: `assets/og-image.png` (1200x630). `_headers`, `robots.txt`, `sitemap.xml` are served from the repo root.
+
+### Chat / inbox backend
+
+- Widget: `chat.js` (vanilla JS, loaded on both pages). Any element with `data-chat-open` opens it. Visitors give name + email + message; the thread id lives in `localStorage` and the widget polls for replies.
+- API: Cloudflare Pages Functions in `functions/` (`api/chat.js` public; `api/admin/*` behind `_middleware.js`, which verifies the Cloudflare Access JWT and **fails closed** if `TEAM_DOMAIN` / `POLICY_AUD` are unset). Storage: KV namespace `CHAT` (binding in `wrangler.toml`). Spam guards: honeypot field, per-IP throttle, length/email validation.
+- Inbox: `/admin/` (`admin/index.html`), meant to sit behind a Cloudflare Access application covering `/admin*` and `/api/admin*`. **Access app not yet created**; until `TEAM_DOMAIN` and `POLICY_AUD` are filled in `wrangler.toml`, the inbox API returns 401.
+- Alerts: `workers/notify/` is the `chat-notify` Worker (Email Routing `send_email`), bound to Pages as `NOTIFY`; it emails Scott on a new thread. The recipient is passed at deploy time via `NOTIFY_TO` (`workers/notify/deploy.sh`) and is intentionally not committed.
+- Local dev: `npx wrangler pages dev .` (uses a local KV).
 
 ### Content notes
 
