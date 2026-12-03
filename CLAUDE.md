@@ -16,6 +16,10 @@ python3 -m http.server
 
 There is no linter or test command configured for this repo (the `oxlintrc.json` under `styles/` is metadata for the vendored design system, not a project lint config — see below).
 
+## Homepage v2 (2026-12-02)
+
+`index.html` is now **plain static HTML** (no `dc` runtime, no `support.js`); content was generated once from the old `Component` data, so edit the HTML directly. Styles: `styles/home.css` (dark-first tokens, `[data-theme="light"]` variant); behavior: `site.js` (hero flow-field canvas, weight-reactive headline, ⌘K command menu, marquee, counters, theme toggle). Widget styles live in `styles/chat.css` (shared by index, resume, admin). `resume.html` still uses the `dc` runtime + `styles/site.css` (only recolored). The Amazon Music playlist tile and the ⌘K entries link to the public playlist URL. Sections below describing `index.html` as a `dc` page are outdated for the homepage.
+
 ## Architecture
 
 ### The `dc` component runtime (`support.js`)
