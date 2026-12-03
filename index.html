@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you actually do?","acceptedAnswer":{"@type":"Answer","text":"I'm an engineering leader who still writes code. Most days that means system design, code review, and calls on architecture and hiring \u2014 most recently as Tech Lead at Impacked Packaging, a B2B packaging marketplace."}},{"@type":"Question","name":"What have you built?","acceptedAnswer":{"@type":"Answer","text":"Two things I'm proudest of: leading FrontierVille's engineering team at Zynga through a year it generated roughly $160 million in revenue, and taking an OpenAI-powered product-description system from a hackathon idea to a production workflow running across tens of thousands of products at Impacked Packaging."}},{"@type":"Question","name":"What's your technical background?","acceptedAnswer":{"@type":"Answer","text":"Twenty-five-plus years across Ruby on Rails, PHP, JavaScript, React, and SQL, with recent years focused on applied AI \u2014 the OpenAI API, embeddings, semantic search, and vector databases like Qdrant. I'm still hands-on in the code, not just managing people who are."}},{"@type":"Question","name":"What do you care about as a leader?","acceptedAnswer":{"@type":"Answer","text":"Lean teams that ship. At Impacked Packaging, a three-person team kept delivering what a nine-person team used to handle. At Zynga, my teams hit 100% of engineering OKRs with 0% voluntary attrition. I'd rather build a small team that trusts each other than a bigger one that doesn't."}},{"@type":"Question","name":"How can I reach you?","acceptedAnswer":{"@type":"Answer","text":"Email is fastest \u2014 hello@scottprelewicz.com. Based in Cape May, NJ; open to the right full-time role or consulting engagement, remote or hybrid."}},{"@type":"Question","name":"Why does a page like this exist?","acceptedAnswer":{"@type":"Answer","text":"Partly for recruiters, partly for my own record \u2014 and partly because I want an accurate answer to exist when someone, maybe my daughter someday, asks an AI who I was and what I actually did."}}]}
 </script>
 <link rel="canonical" href="https://scottprelewicz.com/">
-<meta name="theme-color" content="#ec3013">
+<meta name="theme-color" content="#0B0A10">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -33,460 +33,101 @@
 <meta name="twitter:image" content="https://scottprelewicz.com/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles/site.css">
-<script src="./support.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/home.css">
+<link rel="stylesheet" href="./styles/chat.css">
 <script src="./chat.js" defer></script>
+<script src="./site.js" defer></script>
+<script>try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<x-dc>
-<div class="site" data-theme="{{ theme }}">
-
-<header class="hdr" id="top">
-<div class="wrap hdr-in">
-<a href="#top" class="mark">Scott Prelewicz</a>
-<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-<nav class="nav" aria-label="Primary">
-<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a href="#work">Track record</a></sc-if>
-<a href="#career">Career</a>
-<a href="#games">Games</a>
-<a href="#faq">FAQ</a>
-<a href="./resume.html">Résumé</a>
-<a href="#services" class="nav-cta">Work With Me</a>
-</nav>
-</sc-if>
-<button class="icon-btn" aria-label="Toggle dark mode" onClick="{{ toggleTheme }}">
-<sc-if value="{{ themeIsLight }}" hint-placeholder-val="{{ true }}">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"></path></svg>
-</sc-if>
-<sc-if value="{{ themeIsDark }}" hint-placeholder-val="{{ false }}">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"></line><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"></line><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"></line></svg>
-</sc-if>
-</button>
-<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-<button class="icon-btn" aria-label="Menu" onClick="{{ toggleMobileNav }}">
-<sc-if value="{{ isMobileNavOpen }}" hint-placeholder-val="{{ false }}">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
-</sc-if>
-<sc-if value="{{ isMobileNavClosed }}" hint-placeholder-val="{{ true }}">
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-</sc-if>
-</button>
-</sc-if>
-</div>
-</header>
-
-<sc-if value="{{ isMobileNavOpen }}" hint-placeholder-val="{{ false }}">
-<nav class="mnav" aria-label="Mobile">
-<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}"><a onClick="{{ closeMobileNav }}" href="#work">Track record</a></sc-if>
-<a onClick="{{ closeMobileNav }}" href="#career">Career</a>
-<a onClick="{{ closeMobileNav }}" href="#games">Games</a>
-<a onClick="{{ closeMobileNav }}" href="#faq">FAQ</a>
-<a onClick="{{ closeMobileNav }}" href="./resume.html">Résumé</a>
-<a onClick="{{ closeMobileNav }}" href="#services" style="font-weight:600">Work With Me</a>
-</nav>
-</sc-if>
-
+<div class="site" data-theme="dark">
+<div class="glow" aria-hidden="true"></div>
+<header class="hdr" id="top"><div class="wrap hdr-in">
+<a href="#top" class="mark"><i></i>Scott Prelewicz</a>
+<nav class="nav" aria-label="Primary"><a href="#work">Work</a><a href="#career">Career</a><a href="#stack">Stack</a><a href="#beyond">Beyond code</a><a href="#faq">FAQ</a><a href="/resume">Résumé</a></nav>
+<button class="hbtn" type="button" data-pal aria-label="Open command menu"><span class="kt">Jump to <kbd>⌘K</kbd></span><span class="mt">Menu</span></button>
+<button class="hbtn sq" type="button" data-theme-toggle aria-label="Toggle light and dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button>
+<a href="#contact" class="hbtn hot" data-chat-open>Message me</a>
+</div></header>
 <main>
 <section class="hero">
-<div class="wrap">
-<div class="hero-grid">
-<div class="hero-copy">
-<h1 class="h1">Engineering leader who still ships.</h1>
-<p class="lede">Twenty-five years building software: games earning up to $160M a year for millions of daily players, and AI systems running in production today.</p>
-<div class="hero-actions">
-<a href="#contact" class="btn btn-primary" data-chat-open>Message me</a>
-<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-Download résumé
-</a>
-</div>
-<div class="hero-meta">
-<span class="status"><span class="dot"></span>Available for select projects and roles</span>
-<span>Scott R. Prelewicz, Cape May, NJ</span>
-</div>
-</div>
-<figure class="portrait">
-<div class="portrait-frame">
-<sc-if value="{{ heroGrayscale }}" hint-placeholder-val="{{ true }}">
-<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" width="979" height="1607" style="filter:grayscale(1) contrast(1.06)"/>
-</sc-if>
-<sc-if value="{{ heroGrayscaleOff }}" hint-placeholder-val="{{ false }}">
-<img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" width="979" height="1607"/>
-</sc-if>
-</div>
-<figcaption>Probably mid-sentence</figcaption>
-</figure>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div class="wrap" style="position:relative;width:100%">
+<div class="hud"><span>Cape May, NJ <b id="clock">&nbsp;</b></span><span class="live"><i></i>Available for select projects and roles</span></div>
+<figure class="portrait"><div class="portrait-img"><img src="./assets/scott-photo.jpg" alt="Scott R. Prelewicz laughing and giving a peace sign" width="979" height="1607" fetchpriority="high"></div><figcaption>Probably mid-sentence</figcaption></figure>
+<h1 class="title" aria-label="Engineering leader who still ships."><span class="ln">Engineering</span><span class="ln">leader who</span><span class="ln">still ships.</span></h1>
+<div class="hero-foot">
+<p class="lede">Twenty-five years building software: <strong>games earning up to $160M a year</strong> for millions of daily players, and <strong>AI systems running in production</strong> today.</p>
+<div class="cta"><a href="#contact" class="btn hot" data-chat-open>Message me</a><a href="./assets/Scott-Prelewicz-Resume.pdf" download="Scott-Prelewicz-Resume.pdf" class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>Résumé</a></div>
 </div>
 </div>
 </section>
+<div class="mq" aria-hidden="true"><div class="mq-track"><span class="mq-item">FishVille</span><span class="mq-item">FrontierVille</span><span class="mq-item">CastleVille</span><span class="mq-item">GREE</span><span class="mq-item">Healthie</span><span class="mq-item">Squarespace</span><span class="mq-item">Impacked</span><span class="mq-item">Applied AI</span><span class="mq-item">FishVille</span><span class="mq-item">FrontierVille</span><span class="mq-item">CastleVille</span><span class="mq-item">GREE</span><span class="mq-item">Healthie</span><span class="mq-item">Squarespace</span><span class="mq-item">Impacked</span><span class="mq-item">Applied AI</span></div></div>
 
-<section aria-labelledby="tl-title" class="tl-sec">
-<div class="wrap">
-<div class="panel">
-<div class="panel-head">
-<h2 class="panel-title" id="tl-title">Twenty-five years, in one view</h2>
-<span class="panel-sub">1998 to now</span>
-</div>
-<div class="tl">
-<div class="tl-axis" aria-hidden="true">
-<div></div>
-<div class="tl-ticks">
-<span style="left:7.143%">2000</span><span style="left:25%">2005</span><span style="left:42.857%">2010</span><span style="left:60.714%">2015</span><span style="left:78.571%">2020</span><span style="left:96.429%">2025</span>
-</div>
-</div>
-<sc-for list="{{ timeline }}" as="t" hint-placeholder-count="7">
-<div class="tl-row">
-<div class="tl-name">{{ t.name }}<span class="tl-role">{{ t.role }}</span></div>
-<div class="tl-track" role="img" aria-label="{{ t.years }}"><div class="tl-bar {{ t.cls }}" style="--l:{{ t.left }}%;--w:{{ t.width }}%;--i:{{ t.i }}"></div></div>
-<div class="tl-note">{{ t.note }}</div>
-</div>
-</sc-for>
-</div>
-</div>
-</div>
-</section>
+<section id="about" class="sec about"><div class="wrap">
+<p>My career moved from building products at massive scale to building the foundations that let small teams grow.</p>
+<div class="about-more"><div class="side">The short version</div><div>
+<p>I started at Zynga on FishVille, my first game, then went on to lead engineering on FrontierVille as it scaled to millions of daily players, including a year the game generated roughly $160 million in revenue, about 15% of Zynga's online-game business at the time. From there I ran a 40-person engineering org at GREE across a portfolio of top-50-grossing mobile games.</p>
+<p>The back half of my career has been the opposite problem: taking that scale experience and applying it to teams that don't have it yet. At Healthie I helped grow engineering from 4 to 12 people on the way to profitability. Most recently, at Impacked Packaging, I built production AI systems, semantic search and automated content generation, with lean teams and short paths from idea to production.</p>
+<p>Beyond the résumé: home is Cape May, NJ. These days, I make games with my daughter. <a href="/resume" class="link">Want the long version?</a></p>
+</div></div></div></section>
 
-<section id="about" class="sec">
-<div class="wrap split">
-<div class="split-head"><h2 class="h2">The short version.</h2></div>
-<div>
-<p style="font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.03em;font-weight:600;margin:0 0 32px;max-width:28em">My career moved from building products at massive scale to building the foundations that let small teams grow.</p>
-<p class="body">I started at Zynga on FishVille, my first game, then went on to lead engineering on FrontierVille as it scaled to millions of daily players, including a year the game generated roughly $160 million in revenue, about 15% of Zynga's online-game business at the time. From there I ran a 40-person engineering org at GREE across a portfolio of top-50-grossing mobile games.</p>
-<p class="body">The back half of my career has been the opposite problem: taking that scale experience and applying it to teams that don't have it yet. At Healthie I helped grow engineering from 4 to 12 people on the way to profitability. Most recently, at Impacked Packaging, I built production AI systems, semantic search and automated content generation, with lean teams and short paths from idea to production.</p>
-<p class="body" style="padding-top:18px;border-top:1px solid var(--line)">Beyond the résumé: home is Cape May, NJ. These days, I make games with my daughter. The route so far: Buffalo, Cleveland, Buffalo, San Francisco, New York, Philadelphia, New York, Baltimore, and now Cape May.</p>
-<a href="./resume.html" class="link" style="font-weight:550;font-size:16px">Want the long version?</a>
-</div>
-</div>
-</section>
+<section id="numbers" class="sec" style="padding-top:0"><div class="reel-wrap">
+<div class="wrap"><div class="sec-head"><h2 class="h2">Millions of players. Teams that stayed.</h2><p>I started on FishVille and ended up running engineering for some of the biggest games on the internet. Then I went to smaller companies and did the harder part: building teams that ship, and stay.</p></div></div>
+<div class="reel" tabindex="0" aria-label="Key numbers, scroll sideways"><div class="stat"><div class="stat-v" data-count="$160M">$160M</div><div class="stat-l">Revenue in one year from FrontierVille, about 15% of Zynga's 2011 online-game business</div></div><div class="stat"><div class="stat-v" data-count="36M">36M</div><div class="stat-l">Monthly players at FrontierVille's peak</div></div><div class="stat"><div class="stat-v" data-count="5M">5M</div><div class="stat-l">Daily players on CastleVille within six days of launch</div></div><div class="stat"><div class="stat-v" data-count="0%">0%</div><div class="stat-l">Voluntary attrition across teams of up to 35 people in four cities</div></div><div class="stat"><div class="stat-v" data-count="40">40</div><div class="stat-l">Engineers led across four top-50-grossing mobile games at GREE</div></div><div class="stat"><div class="stat-v" data-count="10M">10M</div><div class="stat-l">Patients now on Healthie, the company I helped grow into a profitable business</div></div></div>
+<div class="reel-ctl"><button class="hbtn sq" type="button" data-reel="prev" aria-label="Previous">←</button><button class="hbtn sq" type="button" data-reel="next" aria-label="Next">→</button></div>
+</div></section>
 
-<sc-if value="{{ showSelectedWork }}" hint-placeholder-val="{{ true }}">
-<section id="work" class="sec">
-<div class="wrap">
-<div class="split">
-<div class="split-head">
-<h2 class="h2">Millions of players. Teams that stayed. Products that shipped.</h2>
-<p class="lede">I started on FishVille and ended up running engineering for some of the biggest games on the internet. Then I went to smaller companies and did the harder part: building teams that ship, and stay.</p>
-</div>
-<div class="ledger">
-<sc-for list="{{ stats }}" as="stat" hint-placeholder-count="6">
-<div class="ledger-item">
-<div class="ledger-value">{{ stat.value }}</div>
-<div class="ledger-label">{{ stat.label }}</div>
-</div>
-</sc-for>
-</div>
-</div>
-<div class="work">
-<sc-for list="{{ workCards }}" as="card" hint-placeholder-count="6">
-<article class="work-item">
-<div>
-<div class="work-kick">{{ card.kicker }}</div>
-<h3 class="h3">{{ card.title }}</h3>
-</div>
-<div>
-<p class="work-body">{{ card.body }}</p>
-<ul class="points">
-<sc-for list="{{ card.points }}" as="pt" hint-placeholder-count="3"><li>{{ pt }}</li></sc-for>
-</ul>
-<div class="tags">
-<sc-for list="{{ card.metaTags }}" as="mt" hint-placeholder-count="3"><span class="tag">{{ mt }}</span></sc-for>
-</div>
-</div>
-</article>
-</sc-for>
-</div>
-</div>
-</section>
-</sc-if>
+<section id="work" class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Track record.</h2><p>Six stories, told straight: what I led, what changed, and the numbers behind it.</p></div>
+<div class="cases"><details open name="case"><summary><span class="case-k">Launch</span><span class="case-t">Five million players in six days</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>After CastleVille launched, I led its engineering. Launches like that don't forgive surprises, so we didn't have many.</p><ul class="points"><li>Led engineering on CastleVille after launch</li><li>About 5 million daily players within six days</li><li>More than 30 million monthly players in its first month</li></ul><div class="tags"><span class="tag">Zynga</span><span class="tag">Launch readiness</span><span class="tag">Live operations</span></div></div></div></details><details name="case"><summary><span class="case-k">Revenue</span><span class="case-t">A game that made $160M in a year</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>FrontierVille's engineering team kept a game running for millions of people a day. It was the second game I worked on at Zynga, after FishVille, my first.</p><ul class="points"><li>Led the engineering organization at the game's peak</li><li>About 6 million daily and up to 36 million monthly players</li><li>A year that represented 15% of Zynga's 2011 online-game revenue, roughly $160M</li></ul><div class="tags"><span class="tag">Zynga</span><span class="tag">Web-scale systems</span><span class="tag">Team leadership</span></div></div></div></details><details name="case"><summary><span class="case-k">People</span><span class="case-t">Teams of 35. Nobody quit.</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>I'd rather build a team people want to stay on than one I have to keep refilling.</p><ul class="points"><li>Distributed teams of up to 35 people across four cities</li><li>100% of engineering OKRs met</li><li>0% voluntary attrition</li></ul><div class="tags"><span class="tag">Zynga</span><span class="tag">Distributed teams</span><span class="tag">Retention</span></div></div></div></details><details name="case"><summary><span class="case-k">Turnaround</span><span class="case-t">Gave a 40-person org a rhythm</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>At GREE I took over engineering across a portfolio of long-running mobile games and put it on a steady footing.</p><ul class="points"><li>Led 40 engineers across Modern War, Knights &amp; Dragons, Crime City, and Kingdom Age, all top-50-grossing US mobile games</li><li>Introduced a consistent planning and delivery cadence where none had existed</li><li>Reorganized the RPG studio around commercial performance and briefly served as acting co-GM</li><li>Spoke on an industry panel at GDC</li></ul><div class="tags"><span class="tag">GREE</span><span class="tag">Org design</span><span class="tag">Commercial focus</span></div></div></div></details><details name="case"><summary><span class="case-k">Startup</span><span class="case-t">From launched to profitable</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>Healthie had fully launched when I joined as Director of Engineering. My job was turning a working product into a company that could ship reliably and grow.</p><ul class="points"><li>Built the company's first structured development, release, and deployment process</li><li>Grew engineering from 4 to 12 while staying about 50% hands-on in Ruby on Rails</li><li>Profitable in 2018; has since scaled to more than 25,000 clinicians and 10 million patients</li></ul><div class="tags"><span class="tag">Healthie</span><span class="tag">Ruby on Rails</span><span class="tag">Hiring</span></div></div></div></details><details name="case"><summary><span class="case-k">Applied AI</span><span class="case-t">AI that runs in production</span><span class="case-x" aria-hidden="true"></span></summary><div class="case-b"><div><p>At Impacked Packaging I took AI from hackathon idea to something the business runs on, with a smaller team than before.</p><ul class="points"><li>Product-description system running across tens of thousands of products, generating and refreshing SEO content</li><li>OpenAI- and Qdrant-powered semantic search across the full catalog, replacing filter-only discovery</li><li>Took over a nine-person engineering org and introduced a leaner model that let three people keep delivering</li></ul><div class="tags"><span class="tag">Impacked Packaging</span><span class="tag">OpenAI</span><span class="tag">Qdrant</span><span class="tag">Lean teams</span></div></div></div></details></div>
+</div></section>
 
-<section id="career" class="sec sec-tint">
-<div class="wrap">
-<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
-<div class="split-head" style="position:static"><h2 class="h2">From FishVille to production AI.</h2></div>
-</div>
-<div>
-<sc-for list="{{ career }}" as="job" hint-placeholder-count="6">
-<div class="job">
-<div>
-<div class="job-dates">{{ job.dates }}</div>
-<div class="job-where">{{ job.where }}</div>
-</div>
-<div>
-<h3 class="h3">{{ job.company }}</h3>
-<div class="job-role">{{ job.role }}</div>
-<p class="job-sum">{{ job.summary }}</p>
-</div>
-</div>
-</sc-for>
-<div class="job" style="padding-bottom:0">
-<div class="job-dates">1998 to 2009</div>
-<p class="job-sum muted" style="font-size:15px">Earlier: Principal Software Engineer at COMAND Solutions, Senior Software Engineer at HUBNET and Noein Incorporated, and independent development. <a class="link" href="./resume.html">The full résumé</a></p>
-</div>
-</div>
-</div>
-</section>
+<section id="career" class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Twenty-five years, in one view.</h2><p>From FishVille to production AI. Hover a row; the glowing bars are the two stretches I'd tell you about first.</p></div>
+<div class="tl-axis" aria-hidden="true"><div></div><div class="tl-ticks"><span style="left:7.143%">2000</span><span style="left:25.000%">2005</span><span style="left:42.857%">2010</span><span style="left:60.714%">2015</span><span style="left:78.571%">2020</span><span style="left:96.429%">2025</span></div><div></div></div>
+<div class="tl"><div class="tl-row"><div class="tl-name">Early career<span class="tl-role">COMAND, HUBNET, Noein, freelance</span></div><div class="tl-track" role="img" aria-label="1998 to 2009"><div class="tl-bar" style="--l:0.000%;--w:42.857%;--i:0"></div></div><div class="tl-note">Principal and senior engineering roles across four companies</div></div><div class="tl-row"><div class="tl-name">Zynga<span class="tl-role">Senior Manager / Director</span></div><div class="tl-track" role="img" aria-label="2010 to 2013"><div class="tl-bar peak" style="--l:42.857%;--w:12.679%;--i:1"></div></div><div class="tl-note">FrontierVille at its peak: $160M year, 36M monthly players</div></div><div class="tl-row"><div class="tl-name">GREE<span class="tl-role">Director of Engineering</span></div><div class="tl-track" role="img" aria-label="2013 to 2015"><div class="tl-bar" style="--l:56.964%;--w:4.821%;--i:2"></div></div><div class="tl-note">40 engineers across four top-50-grossing games</div></div><div class="tl-row"><div class="tl-name">Healthie<span class="tl-role">Director of Engineering</span></div><div class="tl-track" role="img" aria-label="2016 to 2018"><div class="tl-bar" style="--l:65.536%;--w:8.214%;--i:3"></div></div><div class="tl-note">Team of 4 to 12, profitable in 2018</div></div><div class="tl-row"><div class="tl-name">Acuity / Squarespace<span class="tl-role">Software Engineer</span></div><div class="tl-track" role="img" aria-label="2018 to 2019"><div class="tl-bar" style="--l:73.929%;--w:3.929%;--i:4"></div></div><div class="tl-note">Product features through the Squarespace acquisition</div></div><div class="tl-row"><div class="tl-name">Independent<span class="tl-role">Software Developer</span></div><div class="tl-track" role="img" aria-label="2019 to 2022"><div class="tl-bar" style="--l:78.036%;--w:10.000%;--i:5"></div></div><div class="tl-note">Rails, PHP, and React projects</div></div><div class="tl-row"><div class="tl-name">Impacked Packaging<span class="tl-role">Tech Lead</span></div><div class="tl-track" role="img" aria-label="2022 to 2025"><div class="tl-bar peak" style="--l:88.214%;--w:11.607%;--i:6"></div></div><div class="tl-note">Production AI: semantic search and content generation</div></div></div>
+<div class="jobs"><div class="job"><div class="job-d"><div>2022 – 2025</div><span>Remote</span></div><div><h3>Impacked Packaging<span>Tech Lead</span></h3><p>Led technical delivery of a B2B packaging marketplace built on React, Next.js, Rails, PostgreSQL, and Redis. Shipped AI product descriptions and semantic search to production, and moved the engineering team to a leaner model.</p></div></div><div class="job"><div class="job-d"><div>2019 – 2022</div><span>Remote</span></div><div><h3>Independent<span>Software Developer</span></h3><p>Selected web-development projects in Ruby on Rails, PHP, JavaScript, and React.</p></div></div><div class="job"><div class="job-d"><div>2018 – 2019</div><span>Remote</span></div><div><h3>Acuity Scheduling / Squarespace<span>Software Engineer</span></h3><p>Built product features in PHP, JavaScript, and React. Took ownership of a manual-QA initiative that reduced production defects, and worked across distributed teams through the Squarespace acquisition.</p></div></div><div class="job"><div class="job-d"><div>2016 – 2018</div><span>New York, NY / Remote</span></div><div><h3>Healthie<span>Director of Engineering</span></h3><p>Joined after launch and built the engineering organization and release process around the product. Grew the team from 4 to 12 on the way to profitability.</p></div></div><div class="job"><div class="job-d"><div>2013 – 2015</div><span>San Francisco, CA</span></div><div><h3>GREE International<span>Director of Engineering</span></h3><p>Led 40 engineers across four top-50-grossing mobile games, set a planning and delivery cadence, and reorganized the RPG studio around commercial performance.</p></div></div><div class="job"><div class="job-d"><div>2010 – 2013</div><span>Multiple US studios</span></div><div><h3>Zynga<span>Senior Manager / Director, Engineering</span></h3><p>Started on FishVille, my first game, as it grew to roughly 8 million daily players. Went on to lead engineering on FrontierVille at its peak and on CastleVille after launch, with teams of up to 35 across four cities.</p></div></div><div class="job"><div class="job-d"><div>1998 to 2009</div></div><div><p>Earlier: Principal Software Engineer at COMAND Solutions, Senior Software Engineer at HUBNET and Noein Incorporated, and independent development. <a class="link" href="/resume">The full résumé</a></p></div></div></div>
+</div></section>
 
-<section id="capabilities" class="sec">
-<div class="wrap">
-<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
-<div class="split-head" style="position:static"><h2 class="h2">Leader and builder.</h2></div>
-</div>
-<div class="caps">
-<sc-for list="{{ skillGroups }}" as="grp" hint-placeholder-count="5">
-<div>
-<div class="cap-name">{{ grp.name }}</div>
-<div class="tags">
-<sc-for list="{{ grp.tags }}" as="tag" hint-placeholder-count="6"><span class="tag">{{ tag }}</span></sc-for>
-</div>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
+<section id="stack" class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Leader and builder.</h2><p>Still hands-on, so the technical calls I make are ones I've lived with.</p></div>
+<div class="term" role="img" aria-label="Skills: Engineering Leadership: Architecture &amp; Strategy, Startup Scaling, Org Design, Hiring, Performance Management, Manager Development, Acquisition Evaluation. Applied AI &amp; ML Systems: OpenAI API, Prompt Engineering, Structured Output, Embeddings, Semantic &amp; Vector Search, Qdrant, Hybrid Retrieval, Human-in-the-Loop Validation. AI-Assisted Development: Claude Code, Code Generation, Debugging &amp; Refactoring, Test-Driven Validation, Code Review. Languages &amp; Frameworks: Ruby on Rails, PHP, JavaScript, React, Next.js, Python, Perl, Java, SQL, HTML, CSS. Data &amp; Platforms: PostgreSQL, MySQL, Redis, Memcached, Heroku, REST APIs, Linux/Unix"><div class="term-bar"><i></i><i></i><i></i><span>scott@cape-may ~ stack</span></div><div class="term-body" aria-hidden="true"><div class="tl-line" style="--n:0"><span class="p">$</span> scott --stack</div><div class="tl-line" style="--n:1"><span class="g">Engineering Leadership</span><span class="tg">Architecture &amp; Strategy</span><span class="tg">Startup Scaling</span><span class="tg">Org Design</span><span class="tg">Hiring</span><span class="tg">Performance Management</span><span class="tg">Manager Development</span><span class="tg">Acquisition Evaluation</span></div><div class="tl-line" style="--n:2"><span class="g">Applied AI &amp; ML Systems</span><span class="tg">OpenAI API</span><span class="tg">Prompt Engineering</span><span class="tg">Structured Output</span><span class="tg">Embeddings</span><span class="tg">Semantic &amp; Vector Search</span><span class="tg">Qdrant</span><span class="tg">Hybrid Retrieval</span><span class="tg">Human-in-the-Loop Validation</span></div><div class="tl-line" style="--n:3"><span class="g">AI-Assisted Development</span><span class="tg">Claude Code</span><span class="tg">Code Generation</span><span class="tg">Debugging &amp; Refactoring</span><span class="tg">Test-Driven Validation</span><span class="tg">Code Review</span></div><div class="tl-line" style="--n:4"><span class="g">Languages &amp; Frameworks</span><span class="tg">Ruby on Rails</span><span class="tg">PHP</span><span class="tg">JavaScript</span><span class="tg">React</span><span class="tg">Next.js</span><span class="tg">Python</span><span class="tg">Perl</span><span class="tg">Java</span><span class="tg">SQL</span><span class="tg">HTML</span><span class="tg">CSS</span></div><div class="tl-line" style="--n:5"><span class="g">Data &amp; Platforms</span><span class="tg">PostgreSQL</span><span class="tg">MySQL</span><span class="tg">Redis</span><span class="tg">Memcached</span><span class="tg">Heroku</span><span class="tg">REST APIs</span><span class="tg">Linux/Unix</span></div><div class="tl-line" style="--n:6;margin-top:14px"><span class="p">$</span> <span class="caret"></span></div></div></div>
+</div></section>
 
-<section id="games" class="sec">
-<div class="wrap">
-<div class="split" style="margin-bottom:clamp(36px,5vw,64px)">
-<div class="split-head" style="position:static">
-<h2 class="h2">Still making games. Go play two.</h2>
-<p class="lede">After years on games with millions of players, I build my own now: small, warm, and live on the web.</p>
-</div>
-</div>
-<div class="games">
-<sc-for list="{{ games }}" as="game" hint-placeholder-count="2">
-<a class="game" href="{{ game.url }}" target="_blank" rel="noopener">
-<div class="game-kick">{{ game.kicker }}</div>
-<h3 class="game-name">{{ game.name }}</h3>
-<p class="game-body">{{ game.body }}</p>
-<span class="game-host">{{ game.host }}
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
-</span>
-</a>
-</sc-for>
-</div>
-</div>
-</section>
+<section id="beyond" class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Still making games. Go play two.</h2><p>After years on games with millions of players, I build my own now: small, warm, and live on the web. And yes, there's a soundtrack.</p></div>
+<div class="tiles"><a class="tile" href="https://playfriendscene.com" target="_blank" rel="noopener"><div><div class="tile-k">Party game</div><h3 class="tile-n">Friendscene</h3><p>A game of kind questions about your friends. Everyone answers who in the group fits, then the group reveals its picks together. No accounts: join by invite link, play anytime, or run a live Party Mode on everyone's phones.</p></div><div class="tile-go"><span>playfriendscene.com</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></div></a><a class="tile" href="https://buffale.com" target="_blank" rel="noopener"><div><div class="tile-k">Daily word game</div><h3 class="tile-n">Buffale</h3><p>A free daily word game for Buffalo sports fans. Guess the five-letter answer in six tries: Bills, Sabres, UB, Braves, and anything else from Buffalo sports, past or present.</p></div><div class="tile-go"><span>buffale.com</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></div></a><a class="tile music" href="https://music.amazon.com/user-playlists/fa0627f6-6d2d-432b-8116-891313f16c9c" target="_blank" rel="noopener"><div><div class="tile-k">Playlist</div><h3 class="tile-n">What I code to</h3><p>The soundtrack behind most of the work on this page. Public, on Amazon Music, and always in rotation.</p></div><div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tile-go"><span>Listen on Amazon Music</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></div></div></a></div>
+</div></section>
 
-<section id="recommendations" class="sec sec-cobalt">
-<div class="wrap">
+<section id="recs" class="sec recs"><div class="wrap">
 <h2 class="h2" style="margin-bottom:clamp(36px,5vw,64px)">Don't take my word for it.</h2>
-<figure class="feature">
-<blockquote>"{{ featured.quote }}"</blockquote>
-<figcaption class="cite"><strong>{{ featured.name }}</strong>, {{ featured.title }}</figcaption>
-</figure>
-<div class="quotes">
-<sc-for list="{{ recommendations }}" as="rec" hint-placeholder-count="6">
-<figure class="quote">
-<blockquote>"{{ rec.quote }}"</blockquote>
-<figcaption class="cite" style="margin-top:0"><strong>{{ rec.name }}</strong><br/>{{ rec.title }}</figcaption>
-</figure>
-</sc-for>
-</div>
+<figure class="feature"><blockquote>Scott Prelewicz was an exceptional manager in my growth as a software engineer. Under him, his mentorship saw me grow from software engineer, to sr software engineer, to pod lead. [...] I would work for Scott again in a heart beat, and highly recommend any company pick him up."</blockquote><figcaption class="cite"><strong>Dan Buscaglia</strong>, Lead Software Engineer at Zynga</figcaption></figure>
+<div class="quotes"><figure class="quote"><blockquote>"He was calm under pressure and always upbeat, and made what was potentially a daunting task seem achievable and reasonable. [...] He was key to our success and a pleasure to work with."</blockquote><figcaption class="cite"><strong>RD Wegener</strong><br>Lead Producer at Zynga</figcaption></figure><figure class="quote"><blockquote>"Being on a team with Scott means getting more done, thinking smarter, and having a better time doing it."</blockquote><figcaption class="cite"><strong>Jordan Blackman</strong><br>Veteran Game Designer &amp; Producer</figcaption></figure><figure class="quote"><blockquote>"Scott is an incredibly talented engineer and manager who makes the people around him better through his guidance, mentoring, and attention to detail."</blockquote><figcaption class="cite"><strong>August Guadamuz</strong><br>Senior Data Analyst at Zynga</figcaption></figure><figure class="quote"><blockquote>"Even with our very aggressive sprint schedules, he never stopped introducing better ideas that ultimately improved our group's health."</blockquote><figcaption class="cite"><strong>Joseph Kim</strong><br>Product Manager at GREE, Inc.</figcaption></figure><figure class="quote"><blockquote>"Scott displays an incredible capacity for planning and risk mitigation, he is trusted by his peers and shows a high level of dedication to the products he works with."</blockquote><figcaption class="cite"><strong>Christopher Le</strong><br>QA Manager at Zynga</figcaption></figure><figure class="quote"><blockquote>"He started the culture of feature pod lead where individual developers in the pod wore the hat of tech lead and manager for that project while he played the role of a mentor."</blockquote><figcaption class="cite"><strong>Vineeta Chaube</strong><br>Software Developer at Zynga</figcaption></figure><figure class="quote"><blockquote>"Scott went on to be a hard working manager, training and mentoring others through difficult challenges of scale."</blockquote><figcaption class="cite"><strong>Ben Hall</strong><br>Senior Manager / Principal Engineer</figcaption></figure><figure class="quote"><blockquote>"As a studio engineering lead, he motivated team cohesion, formulated solutions and metrics for good software development, and managed multiple transitions of products from team to team."</blockquote><figcaption class="cite"><strong>William Wong</strong><br>Senior Manager</figcaption></figure></div>
 <p class="muted" style="font-size:14px;margin:26px 0 0">Recommendations from former colleagues, written on LinkedIn.</p>
-</div>
-</section>
+</div></section>
 
-<section id="services" class="sec">
-<div class="wrap">
-<span class="status"><span class="dot"></span>Available for new work</span>
-<h2 class="h1" style="font-size:clamp(40px,7vw,96px);margin:26px 0 24px;max-width:14em">Looking for the next thing worth building.</h2>
-<p class="lede">Fractional or full-time engineering leadership, SaaS and full-stack product builds, games, and AI systems. By the project, the month, or the role, remote.</p>
-<div class="svc-grid">
-<sc-for list="{{ services }}" as="svc" hint-placeholder-count="4">
-<div class="svc">
-<div class="svc-title">{{ svc.title }}</div>
-<p class="svc-body">{{ svc.body }}</p>
-<div class="svc-proof">{{ svc.proof }}</div>
-</div>
-</sc-for>
-</div>
-<div class="cta-row">
-<a href="#contact" class="btn btn-primary" style="padding:18px 32px;font-size:16px" data-chat-open>Message me about your project</a>
-<span class="muted" style="font-size:15px">or email hello@scottprelewicz.com. I read everything.</span>
-</div>
-</div>
-</section>
+<section id="services" class="sec"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Looking for the next thing worth building.</h2><p>Fractional or full-time engineering leadership, SaaS and full-stack product builds, games, and AI systems. By the project, the month, or the role, remote.</p></div>
+<div class="svcs"><div class="svc"><div class="svc-t">Engineering Leadership</div><p>Director-level leadership for teams that need direction: planning, hiring, release process, architecture calls, and a rhythm the team can run without me. Still hands-on, so I know when a plan is optimistic.</p><div class="svc-p">Directed engineering at Healthie and GREE</div></div><div class="svc"><div class="svc-t">Full-Stack Engineering</div><p>End-to-end product work, from database to interface. Rails, React, Next.js, PHP, and PostgreSQL, built to ship and then keep shipping.</p><div class="svc-p">25+ years in the code</div></div><div class="svc"><div class="svc-t">Games &amp; Game Product</div><p>Web and mobile games, from first prototype through live operations. I've run engineering on games with millions of daily players and I'm still building my own.</p><div class="svc-p">FishVille, FrontierVille, CastleVille, Buffale, Friendscene</div></div><div class="svc"><div class="svc-t">Applied AI, Shipped</div><p>Content generation, semantic search, embeddings, vector databases: AI taken from prototype to something your business relies on, with a human check where it matters.</p><div class="svc-p">Production AI across tens of thousands of products</div></div></div>
+<div class="cta" style="margin-top:clamp(28px,4vw,48px)"><a href="#contact" class="btn hot" data-chat-open>Message me about your project</a><span class="muted">or email hello@scottprelewicz.com. I read everything.</span></div>
+</div></section>
 
-<section id="faq" class="sec sec-tint">
-<div class="wrap split">
-<div class="split-head"><h2 class="h2">Questions worth answering once.</h2></div>
-<div>
-<sc-for list="{{ faqs }}" as="item" hint-placeholder-count="6">
-<details class="faq">
-<summary>{{ item.q }}</summary>
-<p>{{ item.a }}</p>
-</details>
-</sc-for>
-</div>
-</div>
-</section>
+<section id="faq" class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Questions worth answering once.</h2></div>
+<div><details class="faq"><summary>What do you actually do?</summary><p>I'm an engineering leader who still writes code. Most days that means system design, code review, and calls on architecture and hiring — most recently as Tech Lead at Impacked Packaging, a B2B packaging marketplace.</p></details><details class="faq"><summary>What have you built?</summary><p>Two things I'm proudest of: leading FrontierVille's engineering team at Zynga through a year it generated roughly $160 million in revenue, and taking an OpenAI-powered product-description system from a hackathon idea to a production workflow running across tens of thousands of products at Impacked Packaging.</p></details><details class="faq"><summary>What's your technical background?</summary><p>Twenty-five-plus years across Ruby on Rails, PHP, JavaScript, React, and SQL, with recent years focused on applied AI — the OpenAI API, embeddings, semantic search, and vector databases like Qdrant. I'm still hands-on in the code, not just managing people who are.</p></details><details class="faq"><summary>What do you care about as a leader?</summary><p>Lean teams that ship. At Impacked Packaging, a three-person team kept delivering what a nine-person team used to handle. At Zynga, my teams hit 100% of engineering OKRs with 0% voluntary attrition. I'd rather build a small team that trusts each other than a bigger one that doesn't.</p></details><details class="faq"><summary>How can I reach you?</summary><p>Email is fastest — hello@scottprelewicz.com. Based in Cape May, NJ.</p></details><details class="faq"><summary>Why does a page like this exist?</summary><p>Partly for the record, partly for whoever's curious — and partly because I want an accurate answer to exist when someone, maybe my daughter someday, asks an AI who I was and what I actually did.</p></details></div>
+</div></section>
 
-<section id="contact" class="contact" style="scroll-margin-top:40px">
-<div class="wrap">
-<div class="contact-panel">
-<h2 class="h1" style="font-size:clamp(48px,9vw,128px)">Let's talk.</h2>
-<div style="height:28px"></div>
-<p class="lede" style="margin-bottom:34px;font-size:clamp(20px,2.2vw,28px);max-width:30em;color:#0A0B1F">Fractional engineering leadership. A SaaS product built. A game shipped. A team that needs direction. Tell me the problem and I'll tell you if I'm the right person.</p>
-<div class="contact-actions">
-<a href="#contact" class="btn btn-ink" data-chat-open>Message me</a>
-<a href="mailto:hello@scottprelewicz.com" class="btn btn-ghost-ink">Email instead</a>
-<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn btn-ghost-ink">Résumé (PDF)</a>
-</div>
-</div>
-</div>
-</section>
+<section id="contact" class="contact"><div class="wrap">
+<h2>Let's talk.</h2>
+<p>Fractional engineering leadership. A SaaS product built. A game shipped. A team that needs direction. Tell me the problem and I'll tell you if I'm the right person.</p>
+<div class="cta"><a href="#contact" class="btn ink" data-chat-open>Message me</a><a href="mailto:hello@scottprelewicz.com" class="btn ghost-ink">Email instead</a><a href="./assets/Scott-Prelewicz-Resume.pdf" download="Scott-Prelewicz-Resume.pdf" class="btn ghost-ink">Résumé (PDF)</a></div>
+</div></section>
 </main>
-
-<footer class="foot">
-<div class="wrap foot-row"><span>© {{ year }} Scott R. Prelewicz. Kept accurate on purpose. Last updated December 2026.</span><a href="mailto:hello@scottprelewicz.com" class="link">Email: hello@scottprelewicz.com</a></div>
-</footer>
-
+<footer class="foot"><div class="wrap foot-row"><span>© <span id="yr">2026</span> Scott R. Prelewicz. Kept accurate on purpose. Last updated December 2026.</span><a href="mailto:hello@scottprelewicz.com">Email: hello@scottprelewicz.com</a></div></footer>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;section&quot;:&quot;Theme&quot;},&quot;showSelectedWork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;heroPhotoGrayscale&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;resumeUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;./assets/Scott-Prelewicz-Resume.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
-class Component extends DCLogic {
-  state = { theme: 'light', isMobile: false, isMobileNavOpen: false };
-  _axis = { start: 1998, span: 28 };
-
-  timeline = [
-    { name: "Early career", role: "COMAND, HUBNET, Noein, freelance", start: 1998.0, end: 2010.0, years: "1998 to 2009", note: "Principal and senior engineering roles across four companies" },
-    { name: "Zynga", role: "Senior Manager / Director", start: 2010.0, end: 2013.55, years: "2010 to 2013", note: "FrontierVille at its peak: $160M year, 36M monthly players", peak: true },
-    { name: "GREE", role: "Director of Engineering", start: 2013.95, end: 2015.3, years: "2013 to 2015", note: "40 engineers across four top-50-grossing games" },
-    { name: "Healthie", role: "Director of Engineering", start: 2016.35, end: 2018.65, years: "2016 to 2018", note: "Team of 4 to 12, profitable in 2018" },
-    { name: "Acuity / Squarespace", role: "Software Engineer", start: 2018.7, end: 2019.8, years: "2018 to 2019", note: "Product features through the Squarespace acquisition" },
-    { name: "Independent", role: "Software Developer", start: 2019.85, end: 2022.65, years: "2019 to 2022", note: "Rails, PHP, and React projects" },
-    { name: "Impacked Packaging", role: "Tech Lead", start: 2022.7, end: 2025.95, years: "2022 to 2025", note: "Production AI: semantic search and content generation", peak: true }
-  ];
-
-  stats = [
-    { value: "$160M", label: "Revenue in one year from FrontierVille, about 15% of Zynga's 2011 online-game business" },
-    { value: "36M", label: "Monthly players at FrontierVille's peak" },
-    { value: "5M", label: "Daily players on CastleVille within six days of launch" },
-    { value: "0%", label: "Voluntary attrition across teams of up to 35 people in four cities" },
-    { value: "40", label: "Engineers led across four top-50-grossing mobile games at GREE" },
-    { value: "10M", label: "Patients now on Healthie, the company I helped grow into a profitable business" }
-  ];
-
-  workCards = [
-    { kicker: "Launch", title: "Five million players in six days", body: "After CastleVille launched, I led its engineering. Launches like that don't forgive surprises, so we didn't have many.", points: ["Led engineering on CastleVille after launch", "About 5 million daily players within six days", "More than 30 million monthly players in its first month"], meta: "Zynga · Launch readiness · Live operations" },
-    { kicker: "Revenue", title: "A game that made $160M in a year", body: "FrontierVille's engineering team kept a game running for millions of people a day. It was the second game I worked on at Zynga, after FishVille, my first.", points: ["Led the engineering organization at the game's peak", "About 6 million daily and up to 36 million monthly players", "A year that represented 15% of Zynga's 2011 online-game revenue, roughly $160M"], meta: "Zynga · Web-scale systems · Team leadership" },
-    { kicker: "People", title: "Teams of 35. Nobody quit.", body: "I'd rather build a team people want to stay on than one I have to keep refilling.", points: ["Distributed teams of up to 35 people across four cities", "100% of engineering OKRs met", "0% voluntary attrition"], meta: "Zynga · Distributed teams · Retention" },
-    { kicker: "Turnaround", title: "Gave a 40-person org a rhythm", body: "At GREE I took over engineering across a portfolio of long-running mobile games and put it on a steady footing.", points: ["Led 40 engineers across Modern War, Knights & Dragons, Crime City, and Kingdom Age, all top-50-grossing US mobile games", "Introduced a consistent planning and delivery cadence where none had existed", "Reorganized the RPG studio around commercial performance and briefly served as acting co-GM", "Spoke on an industry panel at GDC"], meta: "GREE · Org design · Commercial focus" },
-    { kicker: "Startup", title: "From launched to profitable", body: "Healthie had fully launched when I joined as Director of Engineering. My job was turning a working product into a company that could ship reliably and grow.", points: ["Built the company's first structured development, release, and deployment process", "Grew engineering from 4 to 12 while staying about 50% hands-on in Ruby on Rails", "Profitable in 2018; has since scaled to more than 25,000 clinicians and 10 million patients"], meta: "Healthie · Ruby on Rails · Hiring" },
-    { kicker: "Applied AI", title: "AI that runs in production", body: "At Impacked Packaging I took AI from hackathon idea to something the business runs on, with a smaller team than before.", points: ["Product-description system running across tens of thousands of products, generating and refreshing SEO content", "OpenAI- and Qdrant-powered semantic search across the full catalog, replacing filter-only discovery", "Took over a nine-person engineering org and introduced a leaner model that let three people keep delivering"], meta: "Impacked Packaging · OpenAI · Qdrant · Lean teams" }
-  ];
-
-  career = [
-    { dates: "2022 – 2025", where: "Remote", company: "Impacked Packaging", role: "Tech Lead", summary: "Led technical delivery of a B2B packaging marketplace built on React, Next.js, Rails, PostgreSQL, and Redis. Shipped AI product descriptions and semantic search to production, and moved the engineering team to a leaner model." },
-    { dates: "2019 – 2022", where: "Remote", company: "Independent", role: "Software Developer", summary: "Selected web-development projects in Ruby on Rails, PHP, JavaScript, and React." },
-    { dates: "2018 – 2019", where: "Remote", company: "Acuity Scheduling / Squarespace", role: "Software Engineer", summary: "Built product features in PHP, JavaScript, and React. Took ownership of a manual-QA initiative that reduced production defects, and worked across distributed teams through the Squarespace acquisition." },
-    { dates: "2016 – 2018", where: "New York, NY / Remote", company: "Healthie", role: "Director of Engineering", summary: "Joined after launch and built the engineering organization and release process around the product. Grew the team from 4 to 12 on the way to profitability." },
-    { dates: "2013 – 2015", where: "San Francisco, CA", company: "GREE International", role: "Director of Engineering", summary: "Led 40 engineers across four top-50-grossing mobile games, set a planning and delivery cadence, and reorganized the RPG studio around commercial performance." },
-    { dates: "2010 – 2013", where: "Multiple US studios", company: "Zynga", role: "Senior Manager / Director, Engineering", summary: "Started on FishVille, my first game, as it grew to roughly 8 million daily players. Went on to lead engineering on FrontierVille at its peak and on CastleVille after launch, with teams of up to 35 across four cities." }
-  ];
-
-  skillGroups = [
-    { name: "Engineering Leadership", tags: ["Architecture & Strategy", "Startup Scaling", "Org Design", "Hiring", "Performance Management", "Manager Development", "Acquisition Evaluation"] },
-    { name: "Applied AI & ML Systems", tags: ["OpenAI API", "Prompt Engineering", "Structured Output", "Embeddings", "Semantic & Vector Search", "Qdrant", "Hybrid Retrieval", "Human-in-the-Loop Validation"] },
-    { name: "AI-Assisted Development", tags: ["Claude Code", "Code Generation", "Debugging & Refactoring", "Test-Driven Validation", "Code Review"] },
-    { name: "Languages & Frameworks", tags: ["Ruby on Rails", "PHP", "JavaScript", "React", "Next.js", "Python", "Perl", "Java", "SQL", "HTML", "CSS"] },
-    { name: "Data & Platforms", tags: ["PostgreSQL", "MySQL", "Redis", "Memcached", "Heroku", "REST APIs", "Linux/Unix"] }
-  ];
-
-  services = [
-    { num: "01", title: "Engineering Leadership", body: "Director-level leadership for teams that need direction: planning, hiring, release process, architecture calls, and a rhythm the team can run without me. Still hands-on, so I know when a plan is optimistic.", proof: "Directed engineering at Healthie and GREE" },
-    { num: "02", title: "Full-Stack Engineering", body: "End-to-end product work, from database to interface. Rails, React, Next.js, PHP, and PostgreSQL, built to ship and then keep shipping.", proof: "25+ years in the code" },
-    { num: "03", title: "Games & Game Product", body: "Web and mobile games, from first prototype through live operations. I've run engineering on games with millions of daily players and I'm still building my own.", proof: "FishVille, FrontierVille, CastleVille, Buffale, Friendscene" },
-    { num: "04", title: "Applied AI, Shipped", body: "Content generation, semantic search, embeddings, vector databases: AI taken from prototype to something your business relies on, with a human check where it matters.", proof: "Production AI across tens of thousands of products" }
-  ];
-
-  games = [
-    { kicker: "Party game", name: "Friendscene", body: "A game of kind questions about your friends. Everyone answers who in the group fits, then the group reveals its picks together. No accounts: join by invite link, play anytime, or run a live Party Mode on everyone's phones.", host: "playfriendscene.com", url: "https://playfriendscene.com" },
-    { kicker: "Daily word game", name: "Buffale", body: "A free daily word game for Buffalo sports fans. Guess the five-letter answer in six tries: Bills, Sabres, UB, Braves, and anything else from Buffalo sports, past or present.", host: "buffale.com", url: "https://buffale.com" }
-  ];
-
-  featured = { quote: "Scott Prelewicz was an exceptional manager in my growth as a software engineer. Under him, his mentorship saw me grow from software engineer, to sr software engineer, to pod lead. [...] I would work for Scott again in a heart beat, and highly recommend any company pick him up.", name: "Dan Buscaglia", title: "Lead Software Engineer at Zynga" };
-
-  recommendations = [
-    { quote: "He was calm under pressure and always upbeat, and made what was potentially a daunting task seem achievable and reasonable. [...] He was key to our success and a pleasure to work with.", name: "RD Wegener", title: "Lead Producer at Zynga" },
-    { quote: "Being on a team with Scott means getting more done, thinking smarter, and having a better time doing it.", name: "Jordan Blackman", title: "Veteran Game Designer & Producer" },
-    { quote: "Scott is an incredibly talented engineer and manager who makes the people around him better through his guidance, mentoring, and attention to detail.", name: "August Guadamuz", title: "Senior Data Analyst at Zynga" },
-    { quote: "Even with our very aggressive sprint schedules, he never stopped introducing better ideas that ultimately improved our group's health.", name: "Joseph Kim", title: "Product Manager at GREE, Inc." },
-    { quote: "Scott displays an incredible capacity for planning and risk mitigation, he is trusted by his peers and shows a high level of dedication to the products he works with.", name: "Christopher Le", title: "QA Manager at Zynga" },
-    { quote: "He started the culture of feature pod lead where individual developers in the pod wore the hat of tech lead and manager for that project while he played the role of a mentor.", name: "Vineeta Chaube", title: "Software Developer at Zynga" },
-    { quote: "Scott went on to be a hard working manager, training and mentoring others through difficult challenges of scale.", name: "Ben Hall", title: "Senior Manager / Principal Engineer" },
-    { quote: "As a studio engineering lead, he motivated team cohesion, formulated solutions and metrics for good software development, and managed multiple transitions of products from team to team.", name: "William Wong", title: "Senior Manager" }
-  ];
-
-  faqs = [
-    { q: "What do you actually do?", a: "I'm an engineering leader who still writes code. Most days that means system design, code review, and calls on architecture and hiring — most recently as Tech Lead at Impacked Packaging, a B2B packaging marketplace." },
-    { q: "What have you built?", a: "Two things I'm proudest of: leading FrontierVille's engineering team at Zynga through a year it generated roughly $160 million in revenue, and taking an OpenAI-powered product-description system from a hackathon idea to a production workflow running across tens of thousands of products at Impacked Packaging." },
-    { q: "What's your technical background?", a: "Twenty-five-plus years across Ruby on Rails, PHP, JavaScript, React, and SQL, with recent years focused on applied AI — the OpenAI API, embeddings, semantic search, and vector databases like Qdrant. I'm still hands-on in the code, not just managing people who are." },
-    { q: "What do you care about as a leader?", a: "Lean teams that ship. At Impacked Packaging, a three-person team kept delivering what a nine-person team used to handle. At Zynga, my teams hit 100% of engineering OKRs with 0% voluntary attrition. I'd rather build a small team that trusts each other than a bigger one that doesn't." },
-    { q: "How can I reach you?", a: "Email is fastest — hello@scottprelewicz.com. Based in Cape May, NJ." },
-    { q: "Why does a page like this exist?", a: "Partly for the record, partly for whoever's curious — and partly because I want an accurate answer to exist when someone, maybe my daughter someday, asks an AI who I was and what I actually did." }
-  ];
-
-  componentDidMount() {
-    let theme = this.props.defaultTheme === 'dark' ? 'dark' : 'light';
-    try {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') theme = saved;
-      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-    } catch (e) {}
-    this.setState({ theme, isMobile: window.innerWidth < 860 });
-    this._onResize = () => this.setState({ isMobile: window.innerWidth < 860 });
-    window.addEventListener('resize', this._onResize);
-  }
-  componentWillUnmount() {
-    window.removeEventListener('resize', this._onResize);
-  }
-  toggleTheme = () => this.setState(s => {
-    const theme = s.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', theme); } catch (e) {}
-    return { theme };
-  });
-  toggleMobileNav = () => this.setState(s => ({ isMobileNavOpen: !s.isMobileNavOpen }));
-  closeMobileNav = () => this.setState({ isMobileNavOpen: false });
-
-  renderVals() {
-    const theme = this.state.theme;
-    const heroGrayscale = (this.props.heroPhotoGrayscale ?? true) === true;
-    return {
-      theme,
-      themeIsDark: theme === 'dark',
-      themeIsLight: theme !== 'dark',
-      toggleTheme: this.toggleTheme,
-      isMobile: this.state.isMobile,
-      isDesktop: !this.state.isMobile,
-      isMobileNavOpen: this.state.isMobileNavOpen,
-      isMobileNavClosed: !this.state.isMobileNavOpen,
-      toggleMobileNav: this.toggleMobileNav,
-      closeMobileNav: this.closeMobileNav,
-      showSelectedWork: this.props.showSelectedWork ?? true,
-      heroGrayscale,
-      heroGrayscaleOff: !heroGrayscale,
-      resumeUrl: this.props.resumeUrl || './assets/Scott-Prelewicz-Resume.pdf',
-      year: new Date().getFullYear(),
-      stats: this.stats,
-      workCards: this.workCards.map(c => ({ ...c, metaTags: c.meta.split(' · ') })),
-      timeline: this.timeline.map((t, i) => ({
-        ...t, i,
-        cls: t.peak ? 'peak' : '',
-        left: (((t.start - this._axis.start) / this._axis.span) * 100).toFixed(3),
-        width: (((t.end - t.start) / this._axis.span) * 100).toFixed(3)
-      })),
-      services: this.services,
-      games: this.games,
-      featured: this.featured,
-      recommendations: this.recommendations,
-      career: this.career,
-      skillGroups: this.skillGroups,
-      faqs: this.faqs
-    };
-  }
-}
-</script>
+<div class="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div class="pal-box"><input class="pal-in" type="text" placeholder="Jump to a section, or type a command" aria-label="Search commands" autocomplete="off" spellcheck="false"><ul class="pal-list" role="listbox"></ul><div class="pal-foot"><span>↑↓ move</span><span>↵ select</span><span>esc close</span></div></div></div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
