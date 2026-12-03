@@ -11,6 +11,6 @@ binding = "NOTIFY"
 service = "chat-notify"
 
 [vars]
-# Set after creating the Cloudflare Access application for /admin* and /api/admin*:
-TEAM_DOMAIN = ""
-POLICY_AUD = ""
+# Cloudflare Access application "Site inbox" (covers /admin* and /api/admin*). Not secrets.
+TEAM_DOMAIN = "green-breeze-de5f.cloudflareaccess.com"
+POLICY_AUD = "feb1d0a654e4d7ff63b99d986c4cf3316bf3601b3d2736b08b611adeec94078f"

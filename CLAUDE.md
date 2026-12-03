@@ -62,7 +62,7 @@ Custom domain: `https://scottprelewicz.com` (and `www.`), registered at GoDaddy,
 
 - Widget: `chat.js` (vanilla JS, loaded on both pages). Any element with `data-chat-open` opens it. Visitors give name + email + message; the thread id lives in `localStorage` and the widget polls for replies.
 - API: Cloudflare Pages Functions in `functions/` (`api/chat.js` public; `api/admin/*` behind `_middleware.js`, which verifies the Cloudflare Access JWT and **fails closed** if `TEAM_DOMAIN` / `POLICY_AUD` are unset). Storage: KV namespace `CHAT` (binding in `wrangler.toml`). Spam guards: honeypot field, per-IP throttle, length/email validation.
-- Inbox: `/admin/` (`admin/index.html`), meant to sit behind a Cloudflare Access application covering `/admin*` and `/api/admin*`. **Access app not yet created**; until `TEAM_DOMAIN` and `POLICY_AUD` are filled in `wrangler.toml`, the inbox API returns 401.
+- Inbox: `/admin/` (`admin/index.html`), meant to sit behind a Cloudflare Access application covering `/admin*` and `/api/admin*`. Access app "Site inbox" exists (policy `me`: allow Scott's email only); `TEAM_DOMAIN` / `POLICY_AUD` are set in `wrangler.toml`.
 - Alerts: `workers/notify/` is the `chat-notify` Worker (Email Routing `send_email`), bound to Pages as `NOTIFY`; it emails Scott on a new thread. The recipient is passed at deploy time via `NOTIFY_TO` (`workers/notify/deploy.sh`) and is intentionally not committed.
 - Local dev: `npx wrangler pages dev .` (uses a local KV).
 
