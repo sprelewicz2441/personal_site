@@ -1,0 +1,16 @@
+name = "personal-site"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "CHAT"
+id = "48687f39d9874e24955884678f5e47ee"
+
+[[services]]
+binding = "NOTIFY"
+service = "chat-notify"
+
+[vars]
+# Set after creating the Cloudflare Access application for /admin* and /api/admin*:
+TEAM_DOMAIN = ""
+POLICY_AUD = ""

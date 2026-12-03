@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site" id="app">
+<header class="hdr"><div class="wrap hdr-in"><span class="mark">Inbox</span><a class="nav" href="/" style="font-size:14.5px;color:var(--muted)">View site</a></div></header>
+<div class="adm">
+  <div class="adm-list" id="list"></div>
+  <div class="adm-main">
+    <div class="adm-bar" id="bar" hidden></div>
+    <div class="adm-log" id="log"><p class="adm-empty">Select a conversation.</p></div>
+    <form class="adm-reply" id="reply" hidden><textarea id="txt" placeholder="Write a reply. The visitor sees it in their chat." maxlength="4000"></textarea><button class="btn btn-primary" type="submit">Reply</button></form>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var dark=false; try{var s=localStorage.getItem('theme'); dark=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+  document.getElementById('app').setAttribute('data-theme',dark?'dark':'light');
+  var cur=null, $=function(i){return document.getElementById(i)};
+  function api(m,p,b){return fetch(p,{method:m,headers:b?{'content-type':'application/json'}:undefined,body:b?JSON.stringify(b):undefined,credentials:'same-origin'}).then(function(r){if(r.status===401)throw new Error('401');return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'error');return j})})}
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  function when(ts){return new Date(ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+  function renderList(ts){
+    var l=$('list');l.textContent='';
+    if(!ts.length){var p=el('p','adm-empty','No messages yet.');p.style.padding='20px';l.appendChild(p);return}
+    ts.forEach(function(t){
+      var b=el('button','adm-item'+(cur===t.id?' on':''));b.type='button';
+      var n=el('div','adm-name',t.name);if(t.unread)n.insertBefore(el('span','adm-new'),n.firstChild);
+      b.appendChild(n);b.appendChild(el('div','adm-prev',(t.last==='s'?'You: ':'')+t.preview));b.appendChild(el('div','adm-when',when(t.updated)));
+      b.onclick=function(){openT(t.id)};l.appendChild(b);
+    });
+  }
+  function loadList(){return api('GET','/api/admin/threads').then(function(j){renderList(j.threads)}).catch(fail)}
+  function fail(e){if(e.message==='401'){$('log').textContent='';$('log').appendChild(el('p','adm-empty','Not signed in. Reload the page to sign in with Cloudflare Access.'))}}
+  function openT(id){cur=id;return api('GET','/api/admin/thread?id='+id).then(function(t){
+    var bar=$('bar');bar.hidden=false;bar.textContent='';
+    var who=el('div');who.appendChild(el('strong',null,t.name));who.appendChild(el('span','muted',' '+t.email));bar.appendChild(who);
+    var act=el('div');var a=el('a','link','Email '+t.name);a.href='mailto:'+t.email+'?subject='+encodeURIComponent('Re: your message');a.style.marginRight='16px';act.appendChild(a);
+    var d=el('button','link','Delete');d.type='button';d.style.cssText='background:none;border:0;cursor:pointer;font:inherit';d.onclick=function(){if(confirm('Delete this conversation?'))api('POST','/api/admin/delete',{id:id}).then(function(){cur=null;bar.hidden=true;$('reply').hidden=true;$('log').textContent='';loadList()})};act.appendChild(d);bar.appendChild(act);
+    var log=$('log');log.textContent='';
+    t.messages.forEach(function(m){var w=el('div','chat-msg '+(m.from==='s'?'from-v':'from-s'));w.appendChild(el('div','chat-bubble',m.text));w.appendChild(el('div','chat-ts',(m.from==='s'?'You':t.name)+', '+when(m.ts)));log.appendChild(w)});
+    log.scrollTop=log.scrollHeight;$('reply').hidden=false;loadList();
+  }).catch(fail)}
+  $('reply').onsubmit=function(e){e.preventDefault();var v=$('txt').value.trim();if(!v||!cur)return;api('POST','/api/admin/reply',{id:cur,text:v}).then(function(){$('txt').value='';openT(cur)}).catch(fail)};
+  $('txt').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('reply').requestSubmit()});
+  loadList();setInterval(function(){loadList();if(cur&&document.activeElement!==$('txt'))openT(cur)},15000);
+})();
+</script>
+</body>
+</html>

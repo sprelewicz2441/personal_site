@@ -36,6 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles/site.css">
 <script src="./support.js"></script>
+<script src="./chat.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -94,14 +95,14 @@
 <h1 class="h1">Engineering leader who still ships.</h1>
 <p class="lede">Twenty-five years building software: games earning up to $160M a year for millions of daily players, and AI systems running in production today.</p>
 <div class="hero-actions">
-<a href="#contact" class="btn btn-primary">Start a conversation</a>
+<a href="#contact" class="btn btn-primary" data-chat-open>Message me</a>
 <a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg>
 Download résumé
 </a>
 </div>
 <div class="hero-meta">
-<span class="status"><span class="dot"></span>Open to new roles and projects</span>
+<span class="status"><span class="dot"></span>Available for select projects and roles</span>
 <span>Scott R. Prelewicz, Cape May, NJ</span>
 </div>
 </div>
@@ -120,7 +121,7 @@ Download résumé
 </div>
 </section>
 
-<section aria-labelledby="tl-title" style="padding-bottom:clamp(56px,8vw,104px)">
+<section aria-labelledby="tl-title" class="tl-sec">
 <div class="wrap">
 <div class="panel">
 <div class="panel-head">
@@ -267,7 +268,7 @@ Download résumé
 </div>
 </section>
 
-<section id="recommendations" class="sec sec-tint">
+<section id="recommendations" class="sec sec-cobalt">
 <div class="wrap">
 <h2 class="h2" style="margin-bottom:clamp(36px,5vw,64px)">Don't take my word for it.</h2>
 <figure class="feature">
@@ -288,9 +289,9 @@ Download résumé
 
 <section id="services" class="sec">
 <div class="wrap">
-<span class="status"><span class="dot"></span>Available now</span>
+<span class="status"><span class="dot"></span>Available for new work</span>
 <h2 class="h1" style="font-size:clamp(40px,7vw,96px);margin:26px 0 24px;max-width:14em">Looking for the next thing worth building.</h2>
-<p class="lede">Engineering leadership, full-stack product work, or games. Full-time, contract, or part-time, remote, whichever fits the problem.</p>
+<p class="lede">Fractional or full-time engineering leadership, SaaS and full-stack product builds, games, and AI systems. By the project, the month, or the role, remote.</p>
 <div class="svc-grid">
 <sc-for list="{{ services }}" as="svc" hint-placeholder-count="4">
 <div class="svc">
@@ -301,8 +302,8 @@ Download résumé
 </sc-for>
 </div>
 <div class="cta-row">
-<a href="mailto:hello@scottprelewicz.com?subject=Working%20together" class="btn btn-primary" style="padding:18px 32px;font-size:16px">Let's talk about your project</a>
-<span class="muted" style="font-size:15px">or write to hello@scottprelewicz.com. I reply fast.</span>
+<a href="#contact" class="btn btn-primary" style="padding:18px 32px;font-size:16px" data-chat-open>Message me about your project</a>
+<span class="muted" style="font-size:15px">or email hello@scottprelewicz.com. I read everything.</span>
 </div>
 </div>
 </section>
@@ -324,12 +325,13 @@ Download résumé
 <section id="contact" class="contact" style="scroll-margin-top:40px">
 <div class="wrap">
 <div class="contact-panel">
-<h2 class="h2">Let's talk.</h2>
-<a class="contact-mail" href="mailto:hello@scottprelewicz.com">hello@scottprelewicz.com</a>
-<p class="lede" style="margin-bottom:34px">Hiring for engineering leadership, full-stack work, or games? Tell me what you're building.</p>
+<h2 class="h1" style="font-size:clamp(48px,9vw,128px)">Let's talk.</h2>
+<div style="height:28px"></div>
+<p class="lede" style="margin-bottom:34px;font-size:clamp(20px,2.2vw,28px);max-width:30em;color:#0A0B1F">Fractional engineering leadership. A SaaS product built. A game shipped. A team that needs direction. Tell me the problem and I'll tell you if I'm the right person.</p>
 <div class="contact-actions">
-<a href="mailto:hello@scottprelewicz.com" class="btn btn-inverse">Send an email</a>
-<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn btn-ghost-inverse">Résumé (PDF)</a>
+<a href="#contact" class="btn btn-ink" data-chat-open>Message me</a>
+<a href="mailto:hello@scottprelewicz.com" class="btn btn-ghost-ink">Email instead</a>
+<a href="{{ resumeUrl }}" download="Scott-Prelewicz-Resume.pdf" class="btn btn-ghost-ink">Résumé (PDF)</a>
 </div>
 </div>
 </div>

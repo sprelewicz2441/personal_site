@@ -1,0 +1,12 @@
+name = "chat-notify"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+[vars]
+FROM = "chat@scottprelewicz.com"
+# TO (the inbox that receives alerts) is supplied at deploy time, never committed:
+#   NOTIFY_TO=you@example.com ./deploy.sh
+
+[[send_email]]
+name = "EMAIL"
