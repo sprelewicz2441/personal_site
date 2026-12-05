@@ -70,7 +70,10 @@
     v.appendChild(table(j.daily.slice().reverse().map(function(d){return [d.day,String(d.total)]}),['Day','Visits']));
   }).catch(fail)}
   $('tabVisits').onclick=function(){showV=!showV;$('visits').hidden=!showV;$('inbox').hidden=showV;$('tabVisits').textContent=showV?'Inbox':'Visits';if(showV)loadVisits()};
-  loadList();setInterval(function(){loadList();if(cur&&document.activeElement!==$('txt'))openT(cur)},15000);
+  loadList();
+  // Poll gently: KV free tier allows 1,000 list ops/day. Only while the tab is visible, on the inbox view, every 2 min.
+  setInterval(function(){if(document.hidden||showV)return;if(cur&&document.activeElement!==$('txt'))openT(cur);else loadList()},120000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!showV)loadList()});
 })();
 </script>
 </body>
